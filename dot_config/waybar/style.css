@@ -1,0 +1,55 @@
+@import "mocha.css";
+
+window#waybar {
+    background-color: @base;
+    color: @text;
+}
+
+#workspaces button {
+    min-width: 0;
+    padding: 0 6px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    text-shadow: none;
+    color: @subtext0;
+}
+
+#workspaces button:hover {
+    background-color: @surface0;
+    color: @text;
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+    color: @peach;
+    box-shadow: inset 0 -2px @peach;
+}
+
+#workspaces button.urgent {
+    color: @red;
+    box-shadow: inset 0 -2px @red;
+}
+
+.modules-left > widget > label,
+.modules-center > widget > label,
+.modules-right > widget > label {
+    padding: 0 6px;
+}
+
+#battery.charging { color: @green; }
+#battery.warning:not(.charging) { color: @yellow; }
+#battery.critical:not(.charging),
+#temperature.critical { color: @red; }
+
+#pulseaudio.muted,
+#wireplumber.muted,
+#network.disconnected { color: @subtext0; }
+
+tooltip {
+    background-color: @mantle;
+    border: 1px solid @surface1;
+}
+
+tooltip label { color: @text; }
