@@ -397,6 +397,7 @@ binds {
     Mod+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
+    Mod+Return hotkey-overlay-title="Activate Notification" { spawn "makoctl" "invoke"; }
     Mod+BackSpace hotkey-overlay-title="Dismiss Notification" { spawn "makoctl" "dismiss"; }
     Mod+Shift+BackSpace hotkey-overlay-title="Dismiss All Notifications" { spawn "makoctl" "dismiss" "--all"; }
 
