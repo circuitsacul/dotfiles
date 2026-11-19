@@ -3,6 +3,11 @@
 // Check the wiki for a full description of the configuration:
 // https://niri-wm.github.io/niri/Configuration:-Introduction
 
+// Let Qt apps use the color scheme selected in KDE Plasma.
+environment {
+    QT_QPA_PLATFORMTHEME "kde"
+}
+
 // Input device configuration.
 // Find the full list of options on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Input
@@ -332,7 +337,7 @@ animations {
     // off
 
     // Slow down all animations by this factor. Values below 1 speed them up instead.
-    slowdown 0.4
+    slowdown 0.2
 }
 
 // Window rules let you adjust behavior for individual windows.
