@@ -363,6 +363,13 @@ window-rule {
     open-floating true
 }
 
+// The Zellij panel opens as "Zellij"; regular windows open as "zellij: <session>".
+window-rule {
+    match app-id=r#"^dev\.zellij\.Zellij$"# title="^Zellij$"
+    open-floating true
+    default-column-width {}
+}
+
 // Example: block out two password managers from screen capture.
 // (This example rule is commented out with a "/-" in front.)
 /-window-rule {
@@ -398,7 +405,7 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
-    Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
+    Mod+T hotkey-overlay-title="Toggle Zellij sessions" { spawn "~/.local/share/cargo/bin/zellij" "terminal" "--sessions"; }
     Mod+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
