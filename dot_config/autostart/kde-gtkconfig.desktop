@@ -1,0 +1,9 @@
+# Load kded6 sync in Plasma explicitly (disabled elsewhere by script)
+[Desktop Entry]
+Type=Application
+Name=KDE GTK settings sync
+Exec=busctl --user call org.kde.kded6 /kded org.kde.kded6 loadModule s gtkconfig
+OnlyShowIn=KDE;
+NoDisplay=true
+Terminal=false
+StartupNotify=false
