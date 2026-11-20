@@ -108,7 +108,7 @@ input {
 }
 
 output "HDMI-A-1" {
-    scale 1.75
+    scale 1.5
 }
 
 // Settings that influence how windows are positioned and sized.
@@ -121,7 +121,7 @@ layout {
     background-color "#1e1e2e"
 
     // Set gaps around windows in logical pixels.
-    gaps 2
+    gaps 16
 
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
@@ -177,7 +177,7 @@ layout {
         // - CSS-like notation: "rgb(255, 127, 0)", rgba(), hsl() and a few others.
 
         // Color of the ring on the active monitor.
-        active-color "#fab387" // peach
+        active-color "#f38ba8" // red
 
         // Color of the ring on inactive monitors.
         //
@@ -238,10 +238,13 @@ layout {
 
     // Match the focus ring instead of inheriting the transparent border colors.
     tab-indicator {
-        place-within-column
-        active-color "#fab387" // peach
+        active-color "#f38ba8" // red
+        gap 6
+        width 7
+        gaps-between-tabs 8
+
         inactive-color "#6c7086" // overlay0
-        urgent-color "#f38ba8" // red
+        urgent-color "#a6e3a1" // green
     }
 
     // You can enable drop shadows for windows.
