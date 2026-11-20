@@ -1,0 +1,12 @@
+configuration {
+    modes:        [ drun, calc ];
+    show-icons:   true;
+    sidebar-mode: true;
+    run-command:  "niri msg action spawn -- {cmd}";
+    calc {
+        terse:        false;
+        calc-command: "echo -n '{result}' | wl-copy";
+    }
+}
+
+@theme "catppuccin-default"

@@ -32,6 +32,10 @@ window#waybar {
     box-shadow: inset 0 -2px @red;
 }
 
+.modules-right {
+    padding-right: 6px;
+}
+
 .modules-left > widget > label,
 .modules-center > widget > label,
 .modules-right > widget > label {

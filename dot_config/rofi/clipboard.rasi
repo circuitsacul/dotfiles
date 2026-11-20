@@ -1,0 +1,24 @@
+@import "catppuccin-default"
+
+window {
+    width: 75%;
+}
+mainbox {
+    children: [ inputbar, message, body ];
+}
+body {
+    orientation:  horizontal;
+    spacing:      1em;
+    border:       2px dash 0px 0px;
+    border-color: @separatorcolor;
+    children:     [ listview, icon-current-entry ];
+}
+listview {
+    lines:        15;
+    fixed-height: true;
+    border:       0px;
+}
+icon-current-entry {
+    expand: false;
+    size:   40%;
+}
