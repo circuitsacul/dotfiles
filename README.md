@@ -1,25 +1,27 @@
 # dotfiles
 
-personal dotfiles, managed with [dotdrop](https://dotdrop.readthedocs.io)
+Personal dotfiles managed with [dotdrop](https://dotdrop.readthedocs.io).
 
-## layout
+## Layout
 
-- `config.yaml`: every managed path (`dotfiles`) and who gets it (`profiles`). Profiles starting
-  with `_` are features; the others are machines, which `include` features.
-- `dotfiles/`: the files, under their real names (`~/.config/x` lives in `config/x`).
-- `dotfiles/nok/`: the Plasma + niri desktop (feature `_nok`) and its action script, kept apart so
-  it can be archived as a whole.
+- `config.yaml`:
+  - dotfile: A managed path (file or folder).
+  - feature: A `profile` prefixed with `_`.
+  - machine: A `profile` that is not prefixed.
+
+  Profiles `include` other profiles and/or dotfiles to opt-in to management.
+- `dotfiles/`: The files, generally under their real names.
+- `dotfiles/_machine`: Machine-specific files, where two machines install different files to the
+  same path.
+- `dotfiles/_nok`: KDE Plasma + niri setup (feature `_nok`); to be archived.
 - `filters.py`: template helpers for configs derived from other configs (needs Python 3.11+).
-- `scripts/`: run by dotdrop actions after an install that changed something; must be safe to
-  re-run.
+- `scripts/`: Indempotent scripts executed after install (when opted-in to by profile).
 - `manual/`, `archive/`: not installed.
 
-## setup
+## Setup
 
-1. Install dotdrop: `uv tool install dotdrop`, or `brew install dotdrop` on macOS.
-2. Write `~/.config/dotfiles/local.yaml`, for values that are per machine or must not be
-   committed:
-
+1. `uv tool instal dotdrop` (or `brew install dotdrop`)
+2. Write `~/.config/dotdrop/local.yaml`:
    ```yaml
    variables:
      git:
@@ -37,33 +39,44 @@ personal dotfiles, managed with [dotdrop](https://dotdrop.readthedocs.io)
        root: /home/you/notebook/moxide
    ```
 
-3. Run the first install with the config and profile spelled out:
+3. First install needs to specific config and profile:
 
    ```sh
-   dotdrop install -c /path/to/this/repo/config.yaml -p <profile>
+   dotdrop install -c /this/repo/config.yaml -p <profile ('home')>
    ```
 
-   The installed `~/.zprofile` exports `DOTDROP_CONFIG` and `DOTDROP_PROFILE`, so later commands
-   need neither flag. Profiles without the `_cli` feature keep passing them.
+   `~/.zprofile` exports `DOTDROP_CONFIG` and `DOTDROP_PROFILE`, so future dotdrop commands don't
+   need the flags (unless the `_cli` feature is disabled).
 
-## usage
+## Helpful Commands
 
 ```sh
-dotdrop profiles                        # the machines
-dotdrop files                           # what this machine gets
-dotdrop compare                         # diff the installed files against the repo
-dotdrop install                         # apply
-dotdrop update ~/.config/niri           # copy local edits back into the repo
-dotdrop import -p _cli ~/.config/foo    # start managing foo as part of a feature
-dotdrop uninstall -p _nok               # delete a feature's files from this machine
+# list all available profiles
+dotdrop profiles
+
+# list all files installed on this machine
+dotdrop files
+
+# diff local files against what would be installed
+dotdrop compare
+
+# apply updates
+dotdrop install
+
+# sync local changes back into the repo
+dotdrop update ~/.config/niri
+
+# track a local file as part of a feature
+dotdrop import -p _cli ~/.config/foo
+
+# uninstall files belonging to a feature from this machine
+dotdrop uninstall -p _nok
 ```
 
-## notes
+## Notes
 
-- Templates use `{{@@ var @@}}` and `{%@@ if x @@%}`; a plain `{{ }}` is left alone.
-- `update` skips templated files, and takes a dotfile's `dst` (or `-k key`), not a file inside a
-  managed directory.
-- `import` rewrites `config.yaml` and drops comments; use `description:` instead.
-- A misspelled name under `include:` is only a warning, so check `dotdrop files` after editing
-  profiles.
+- Templates use `{{@@ var @@}}`/`{%@@ if x @@x}`.
+- `update` skips template files; argument is the `dst`, not the path inside the repo.
+- `import` rewrites `config.yaml`, dropping commits. `description:` is left alone.
+- A typo in `include:` is only a warning.
 - Dropping a feature from a machine leaves its files behind until `uninstall -p _feature`.
