@@ -13,7 +13,7 @@ config:
 variables:
   has_drawio: false
   hunk_radicle: ''
-  nok_scripts: '{{@@ _dotdrop_dotpath @@}}/nok/scripts'
+  nok_scripts: '{{@@ _dotdrop_dotpath @@}}/_nok/scripts'
   scripts: '{{@@ dirname(_dotdrop_cfgpath) @@}}/scripts'
 actions:
   nok-kded-gtkconfig: sh "{{@@ nok_scripts @@}}/kded-gtkconfig-autoload.sh"
@@ -121,46 +121,46 @@ dotfiles:
     src: _machine/niri_home.kdl
     dst: ~/.config/niri/machine.kdl
   d_nok_plasma-workspace:
-    src: nok/config/plasma-workspace
+    src: _nok/config/plasma-workspace
     dst: ~/.config/plasma-workspace
   f_nok_kxkbrc:
-    src: nok/config/kxkbrc
+    src: _nok/config/kxkbrc
     dst: ~/.config/kxkbrc
   f_nok_org.kde.xwaylandvideobridge.desktop:
-    src: nok/config/autostart/org.kde.xwaylandvideobridge.desktop
+    src: _nok/config/autostart/org.kde.xwaylandvideobridge.desktop
     dst: ~/.config/autostart/org.kde.xwaylandvideobridge.desktop
   f_nok_niri_nok.kdl:
-    src: nok/config/niri/nok.kdl
+    src: _nok/config/niri/nok.kdl
     dst: ~/.config/niri/nok.kdl
   f_nok_blueman.desktop:
-    src: nok/config/autostart/blueman.desktop
+    src: _nok/config/autostart/blueman.desktop
     dst: ~/.config/autostart/blueman.desktop
   f_nok_niri-portals.conf:
-    src: nok/config/xdg-desktop-portal/niri-portals.conf
+    src: _nok/config/xdg-desktop-portal/niri-portals.conf
     dst: ~/.config/xdg-desktop-portal/niri-portals.conf
   f_nok_org.freedesktop.secrets.service:
-    src: nok/local/share/dbus-1/services/org.freedesktop.secrets.service
+    src: _nok/local/share/dbus-1/services/org.freedesktop.secrets.service
     dst: ~/.local/share/dbus-1/services/org.freedesktop.secrets.service
   f_nok_20-qt.conf:
-    src: nok/config/environment.d/20-qt.conf
+    src: _nok/config/environment.d/20-qt.conf
     dst: ~/.config/environment.d/20-qt.conf
   f_nok_kde-gtkconfig.desktop:
-    src: nok/config/autostart/kde-gtkconfig.desktop
+    src: _nok/config/autostart/kde-gtkconfig.desktop
     dst: ~/.config/autostart/kde-gtkconfig.desktop
   d_nok_waybar:
-    src: nok/config/waybar
+    src: _nok/config/waybar
     dst: ~/.config/waybar
   d_nok_mako:
-    src: nok/config/mako
+    src: _nok/config/mako
     dst: ~/.config/mako
   d_nok_rofi:
-    src: nok/config/rofi
+    src: _nok/config/rofi
     dst: ~/.config/rofi
   d_nok_fuzzel:
-    src: nok/config/fuzzel
+    src: _nok/config/fuzzel
     dst: ~/.config/fuzzel
   f_nok_cliphist-rofi-img:
-    src: nok/bin/cliphist-rofi-img
+    src: _nok/bin/cliphist-rofi-img
     dst: ~/bin/cliphist-rofi-img
   d_containers_systemd:
     src: config/containers/systemd
