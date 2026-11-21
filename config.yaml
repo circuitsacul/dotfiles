@@ -279,9 +279,6 @@ profiles:
     - _services
     - _agentbox-host
     - _logitech
-  asahi:
-    description: Apple laptop (Fedora Asahi Remix); starts empty
-    dotfiles: []
   work:
     description: work mac
     include:
