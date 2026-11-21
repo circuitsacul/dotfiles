@@ -114,6 +114,12 @@ dotfiles:
   d_xkb:
     src: config/xkb
     dst: ~/.config/xkb
+  d_niri:
+    src: config/niri
+    dst: ~/.config/niri
+  f_niri_machine_home.kdl:
+    src: _machine/niri_home.kdl
+    dst: ~/.config/niri/machine.kdl
   d_nok_plasma-workspace:
     src: nok/config/plasma-workspace
     dst: ~/.config/plasma-workspace
@@ -123,9 +129,9 @@ dotfiles:
   f_nok_org.kde.xwaylandvideobridge.desktop:
     src: nok/config/autostart/org.kde.xwaylandvideobridge.desktop
     dst: ~/.config/autostart/org.kde.xwaylandvideobridge.desktop
-  d_nok_niri:
-    src: nok/config/niri
-    dst: ~/.config/niri
+  f_nok_niri_nok.kdl:
+    src: nok/config/niri/nok.kdl
+    dst: ~/.config/niri/nok.kdl
   f_nok_blueman.desktop:
     src: nok/config/autostart/blueman.desktop
     dst: ~/.config/autostart/blueman.desktop
@@ -227,13 +233,19 @@ profiles:
     dotfiles:
     - f_10-xdg.conf
     - d_xkb
+  _niri:
+    description: niri compositor
+    dotfiles:
+    - d_niri
   _nok:
     description: Plasma + niri desktop (waybar shell, KDE glue); to be archived
+    include:
+    - _niri
     dotfiles:
     - d_nok_plasma-workspace
     - f_nok_kxkbrc
     - f_nok_org.kde.xwaylandvideobridge.desktop
-    - d_nok_niri
+    - f_nok_niri_nok.kdl
     - f_nok_blueman.desktop
     - f_nok_niri-portals.conf
     - f_nok_org.freedesktop.secrets.service
@@ -279,6 +291,8 @@ profiles:
     - _services
     - _agentbox-host
     - _logitech
+    dotfiles:
+    - f_niri_machine_home.kdl
   work:
     description: work mac
     include:
