@@ -284,10 +284,6 @@ profiles:
     include:
     - _cli
     - _gui-apps
-  agentbox-main:
-    description: agentbox sandbox
-    include:
-    - _cli
   agentbox-pistuff:
     description: agentbox sandbox with the pi config
     include:
