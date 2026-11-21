@@ -1,0 +1,47 @@
+theme = "catppuccin-mocha"
+mode = "auto"
+line_numbers = true
+wrap_lines = false
+animations = false
+
+{%@@ if hunk_radicle @@%}
+[extensions]
+paths = [{{@@ hunk_radicle | tojson @@}}]
+
+{%@@ endif @@%}
+[keybindings]
+"hunk.review.scrollCodeLeft" = ["n", "left", "shift+left"]
+"hunk.review.stepDown" = ["e", "down"]
+"hunk.review.stepUp" = ["i", "up"]
+"hunk.review.scrollCodeRight" = ["o", "right", "shift+right"]
+
+# The yhx extension runs this itself outside yhx (see extensions/yhx.ts).
+"hunk.review.editSelectedFile" = false
+"yhx.edit" = "h"
+"hunk.search.next" = "j"
+"hunk.search.previous" = "J"
+
+"yhx.editor" = "H"
+# TODO: ctrl/cmd/alt -enter instead?
+"hunk.review.saveNote" = ["alt+s", "ctrl+s"]
+
+{%@@ if hunk_radicle @@%}
+{%@@ set radicle = basename(hunk_radicle.rstrip('/')) @@%}
+"{{@@ radicle @@}}.pick" = "P"
+"{{@@ radicle @@}}.threads" = "T"
+"{{@@ radicle @@}}.nextThread" = ">"
+"{{@@ radicle @@}}.previousThread" = "<"
+"{{@@ radicle @@}}.reply" = "C"
+"{{@@ radicle @@}}.focus" = "F"
+"{{@@ radicle @@}}.submit" = "S"
+"{{@@ radicle @@}}.editComment" = "E"
+"{{@@ radicle @@}}.delete" = "D"
+"{{@@ radicle @@}}.refresh" = "r"
+
+{%@@ endif @@%}
+"hunk.history.nextCommit" = ["e", "down"]
+"hunk.history.previousCommit" = ["i", "up"]
+"hunk.history.extendNext" = ["E", "shift+down"]
+"hunk.history.extendPrevious" = ["I", "shift+up"]
+"hunk.history.nextMatch" = "j"
+"hunk.history.previousMatch" = "J"

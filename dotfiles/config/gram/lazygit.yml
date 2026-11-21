@@ -1,0 +1,17 @@
+{#@@ Derive one complete config: Lazygit overlays APPEND customCommands. @@#}
+{%@@ set base @@%}
+{%@@ include 'config/lazygit/config.yml' @@%}
+{%@@ endset @@%}
+{%@@ set open = '"$HOME/bin/gram-tool" open' @@%}
+{%@@ set config = base | from_yaml
+    | set_path('os.open', open ~ ' -- {{filename}}')
+    | set_path('os.edit', open ~ ' -- {{filename}}')
+    | set_path('os.editAtLine', open ~ ' --line={{line}} -- {{filename}}')
+    | set_path('os.editAtLineAndWait', open ~ ' --wait --line={{line}} -- {{filename}}')
+    | set_path('os.openDirInEditor', 'gram -- {{dir}}')
+    | set_path('os.editInTerminal', false) @@%}
+{#@@ Omit entire YHX commands/menus, including nested commandMenu entries. @@#}
+{%@@ set commands = config.customCommands | reject_containing('yhx-switch') @@%}
+# Generated from the main Lazygit config, without its tmux/YHX integration.
+# Change shared bindings in config/lazygit/config.yml, then re-run `dotdrop install`.
+{{@@ config | set_path('customCommands', commands) | to_yaml @@}}

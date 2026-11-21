@@ -1,0 +1,14 @@
+{#@@ Keep shared navigation in one place, but never call the YHX shims. @@#}
+{%@@ set base @@%}
+{%@@ include 'config/yazi/keymap.toml' @@%}
+{%@@ endset @@%}
+{%@@ set config = base | from_toml @@%}
+{%@@ set keys = config.mgr.prepend_keymap | reject_containing('yhx-switch', 'run') @@%}
+{%@@ set _ = keys.append({'on': 'E', 'run': 'quit', 'desc': 'Cancel and return to Gram'}) @@%}
+{#@@ Interactive open bypasses --chooser-file; all open keys must choose. @@#}
+{%@@ for on in ['<Enter>', '<S-Enter>', 'O'] @@%}
+{%@@ set _ = keys.append(
+    {'on': on, 'run': 'open', 'desc': 'Open selected files in Gram and exit'}) @@%}
+{%@@ endfor @@%}
+# Generated from the main Yazi keymap; isolated from its YHX opener and shims.
+{{@@ config | set_path('mgr.prepend_keymap', keys) | to_toml @@}}

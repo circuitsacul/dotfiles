@@ -1,0 +1,308 @@
+config:
+  backup: false
+  banner: false
+  create: true
+  dotpath: dotfiles
+  filter_file:
+  - filters.py
+  ignore_missing_in_dotdrop: true
+  import_variables:
+  - ~/.config/dotfiles/local.yaml:optional
+  prompt: true
+variables:
+  has_drawio: false
+  hunk_radicle: ''
+  scripts: '{{@@ dirname(_dotdrop_cfgpath) @@}}/scripts'
+actions:
+  kded-gtkconfig-autoload: sh "{{@@ scripts @@}}/kded-gtkconfig-autoload.sh"
+  sysctl-ttl-hoplimit: sh "{{@@ scripts @@}}/sysctl-ttl-hoplimit.sh"
+dotfiles:
+  f_zprofile:
+    src: zprofile
+    dst: ~/.zprofile
+  d_zfunc:
+    src: zfunc
+    dst: ~/.zfunc
+  f_gitconfig:
+    src: gitconfig
+    dst: ~/.gitconfig
+  f_justfile:
+    src: justfile
+    dst: ~/justfile
+  d_git:
+    src: config/git
+    dst: ~/.config/git
+  d_helix:
+    src: config/helix
+    dst: ~/.config/helix
+  d_yazi:
+    src: config/yazi
+    dst: ~/.config/yazi
+  d_zellij:
+    src: config/zellij
+    dst: ~/.config/zellij
+  d_lazygit:
+    src: config/lazygit
+    dst: ~/.config/lazygit
+  d_hunk:
+    src: config/hunk
+    dst: ~/.config/hunk
+  d_tmux:
+    src: config/tmux
+    dst: ~/.config/tmux
+  d_pandoc:
+    src: local/share/pandoc
+    dst: ~/.local/share/pandoc
+  f_git-wt:
+    src: bin/git-wt
+    dst: ~/bin/git-wt
+  f_manual-backup:
+    src: bin/manual-backup
+    dst: ~/bin/manual-backup
+  f_note:
+    src: bin/note
+    dst: ~/bin/note
+  f_yhx:
+    src: bin/yhx
+    dst: ~/bin/yhx
+  f_yhx-switch:
+    src: bin/yhx-switch
+    dst: ~/bin/yhx-switch
+  f_z:
+    src: bin/z
+    dst: ~/bin/z
+  f_z-session-name:
+    src: bin/z-session-name
+    dst: ~/bin/z-session-name
+  f_zt:
+    src: bin/zt
+    dst: ~/bin/zt
+  f_zt-pick:
+    src: bin/zt-pick
+    dst: ~/bin/zt-pick
+  f_zshrc:
+    src: zshrc
+    dst: ~/.zshrc
+  d_ghostty:
+    src: config/ghostty
+    dst: ~/.config/ghostty
+  f_zed_keymap.json:
+    src: config/zed/keymap.json
+    dst: ~/.config/zed/keymap.json
+    chmod: '600'
+  f_zed_settings.json:
+    src: config/zed/settings.json
+    dst: ~/.config/zed/settings.json
+    chmod: '600'
+  d_gram:
+    src: config/gram
+    dst: ~/.config/gram
+  f_gram-tool:
+    src: bin/gram-tool
+    dst: ~/bin/gram-tool
+  f_drawio:
+    src: bin/drawio
+    dst: ~/bin/drawio
+  f_drawio-ls:
+    src: bin/drawio-ls
+    dst: ~/bin/drawio-ls
+  f_10-xdg.conf:
+    src: config/environment.d/10-xdg.conf
+    dst: ~/.config/environment.d/10-xdg.conf
+  d_xkb:
+    src: config/xkb
+    dst: ~/.config/xkb
+  d_plasma-workspace:
+    src: config/plasma-workspace
+    dst: ~/.config/plasma-workspace
+  f_kxkbrc:
+    src: config/kxkbrc
+    dst: ~/.config/kxkbrc
+  f_org.kde.xwaylandvideobridge.desktop:
+    src: config/autostart/org.kde.xwaylandvideobridge.desktop
+    dst: ~/.config/autostart/org.kde.xwaylandvideobridge.desktop
+  d_niri:
+    src: config/niri
+    dst: ~/.config/niri
+  f_blueman.desktop:
+    src: config/autostart/blueman.desktop
+    dst: ~/.config/autostart/blueman.desktop
+  f_niri-portals.conf:
+    src: config/xdg-desktop-portal/niri-portals.conf
+    dst: ~/.config/xdg-desktop-portal/niri-portals.conf
+  f_org.freedesktop.secrets.service:
+    src: local/share/dbus-1/services/org.freedesktop.secrets.service
+    dst: ~/.local/share/dbus-1/services/org.freedesktop.secrets.service
+  f_20-qt.conf:
+    src: config/environment.d/20-qt.conf
+    dst: ~/.config/environment.d/20-qt.conf
+  f_kde-gtkconfig.desktop:
+    src: config/autostart/kde-gtkconfig.desktop
+    dst: ~/.config/autostart/kde-gtkconfig.desktop
+  d_waybar:
+    src: config/waybar
+    dst: ~/.config/waybar
+  d_mako:
+    src: config/mako
+    dst: ~/.config/mako
+  d_rofi:
+    src: config/rofi
+    dst: ~/.config/rofi
+  d_fuzzel:
+    src: config/fuzzel
+    dst: ~/.config/fuzzel
+  f_cliphist-rofi-img:
+    src: bin/cliphist-rofi-img
+    dst: ~/bin/cliphist-rofi-img
+  d_containers_systemd:
+    src: config/containers/systemd
+    dst: ~/.config/containers/systemd
+  f_litellm_config.yaml:
+    src: config/litellm/config.yaml
+    dst: ~/.config/litellm/config.yaml
+  f_litellm.env:
+    src: config/litellm/litellm.env
+    dst: ~/.config/litellm/litellm.env
+    chmod: '600'
+  f_radicle-node.service:
+    src: config/systemd/user/radicle-node.service
+    dst: ~/.config/systemd/user/radicle-node.service
+  d_agentbox:
+    src: config/agentbox
+    dst: ~/.config/agentbox
+  d_solaar:
+    src: config/solaar
+    dst: ~/.config/solaar
+  d_pi:
+    src: pi
+    dst: ~/.pi
+profiles:
+  _cli:
+    description: shell, git, helix, yazi, zellij, lazygit, hunk, tmux, pandoc
+    dotfiles:
+    - f_zprofile
+    - d_zfunc
+    - f_gitconfig
+    - f_justfile
+    - d_git
+    - d_helix
+    - d_yazi
+    - d_zellij
+    - d_lazygit
+    - d_hunk
+    - d_tmux
+    - d_pandoc
+    - f_git-wt
+    - f_manual-backup
+    - f_note
+    - f_yhx
+    - f_yhx-switch
+    - f_z
+    - f_z-session-name
+    - f_zt
+    - f_zt-pick
+  _zshrc:
+    description: ~/.zshrc (zsh4humans)
+    dotfiles:
+    - f_zshrc
+  _gui-apps:
+    description: ghostty, zed, gram
+    dotfiles:
+    - d_ghostty
+    - f_zed_keymap.json
+    - f_zed_settings.json
+    - d_gram
+    - f_gram-tool
+  _drawio:
+    description: draw.io launcher and language server (helix, yazi)
+    dotfiles:
+    - f_drawio
+    - f_drawio-ls
+    variables:
+      has_drawio: true
+  _linux-session:
+    description: systemd user environment and the custom xkb layout
+    dotfiles:
+    - f_10-xdg.conf
+    - d_xkb
+  _plasma:
+    description: KDE Plasma session
+    dotfiles:
+    - d_plasma-workspace
+    - f_kxkbrc
+    - f_org.kde.xwaylandvideobridge.desktop
+  _niri:
+    description: niri compositor
+    dotfiles:
+    - d_niri
+    - f_blueman.desktop
+  _niri-on-kde:
+    description: niri using Plasma services (kwallet, kde portal, kded)
+    dotfiles:
+    - f_niri-portals.conf
+    - f_org.freedesktop.secrets.service
+    - f_20-qt.conf
+    - f_kde-gtkconfig.desktop
+    actions:
+    - kded-gtkconfig-autoload
+  _shell-waybar:
+    description: niri desktop shell (waybar, mako, rofi, fuzzel, cliphist)
+    dotfiles:
+    - d_waybar
+    - d_mako
+    - d_rofi
+    - d_fuzzel
+    - f_cliphist-rofi-img
+  _services:
+    description: litellm container, radicle node, sysctl TTL
+    dotfiles:
+    - d_containers_systemd
+    - f_litellm_config.yaml
+    - f_litellm.env
+    - f_radicle-node.service
+    actions:
+    - sysctl-ttl-hoplimit
+  _agentbox-host:
+    description: agentbox config for the machine that runs the boxes
+    dotfiles:
+    - d_agentbox
+  _logitech:
+    description: solaar rules
+    dotfiles:
+    - d_solaar
+  _pi:
+    description: pi agent config for agentbox
+    dotfiles:
+    - d_pi
+  home:
+    description: home desktop (Fedora, Plasma + niri)
+    include:
+    - _cli
+    - _zshrc
+    - _gui-apps
+    - _drawio
+    - _linux-session
+    - _plasma
+    - _niri
+    - _niri-on-kde
+    - _shell-waybar
+    - _services
+    - _agentbox-host
+    - _logitech
+  asahi:
+    description: Apple laptop (Fedora Asahi Remix); starts empty
+    dotfiles: []
+  work:
+    description: work mac
+    include:
+    - _cli
+    - _gui-apps
+  agentbox-main:
+    description: agentbox sandbox
+    include:
+    - _cli
+  agentbox-pistuff:
+    description: agentbox sandbox with the pi config
+    include:
+    - _cli
+    - _pi

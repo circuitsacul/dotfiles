@@ -1,0 +1,18 @@
+[mgr]
+show_hidden = true
+
+[opener]
+edit = [{ run = '~/bin/yhx-switch edit %s' }]
+{%@@ if has_drawio @@%}
+drawio = [{ run = '~/bin/drawio %s1', orphan = true, desc = "draw.io" }]
+
+[open]
+prepend_rules = [
+  { url = "*.drawio", use = ["drawio", "edit"] },
+  { url = "*.drawio.svg", use = ["drawio", "open", "edit"] },
+]
+
+[plugin]
+prepend_preloaders = [{ url = "*.drawio.svg", run = "magick" }]
+prepend_previewers = [{ url = "*.drawio.svg", run = "magick" }]
+{%@@ endif @@%}
