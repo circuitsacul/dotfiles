@@ -11,7 +11,7 @@
     | set_path('os.openDirInEditor', 'gram -- {{dir}}')
     | set_path('os.editInTerminal', false) @@%}
 {#@@ Omit entire YHX commands/menus, including nested commandMenu entries. @@#}
-{%@@ set commands = config.customCommands | reject_containing('yhx-switch') @@%}
+{%@@ set commands = config.customCommands | reject_json_containing('yhx-switch') @@%}
 # Generated from the main Lazygit config, without its tmux/YHX integration.
 # Change shared bindings in config/lazygit/config.yml, then re-run `dotdrop install`.
 {{@@ config | set_path('customCommands', commands) | to_yaml @@}}

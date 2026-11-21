@@ -3,7 +3,7 @@
 {%@@ include 'config/yazi/keymap.toml' @@%}
 {%@@ endset @@%}
 {%@@ set config = base | from_toml @@%}
-{%@@ set keys = config.mgr.prepend_keymap | reject_containing('yhx-switch', 'run') @@%}
+{%@@ set keys = config.mgr.prepend_keymap | reject_field_containing('run', 'yhx-switch') @@%}
 {%@@ set _ = keys.append({'on': 'E', 'run': 'quit', 'desc': 'Cancel and return to Gram'}) @@%}
 {#@@ Interactive open bypasses --chooser-file; all open keys must choose. @@#}
 {%@@ for on in ['<Enter>', '<S-Enter>', 'O'] @@%}
