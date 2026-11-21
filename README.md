@@ -7,6 +7,8 @@ personal dotfiles, managed with [dotdrop](https://dotdrop.readthedocs.io)
 - `config.yaml`: every managed path (`dotfiles`) and who gets it (`profiles`). Profiles starting
   with `_` are features; the others are machines, which `include` features.
 - `dotfiles/`: the files, under their real names (`~/.config/x` lives in `config/x`).
+- `dotfiles/nok/`: the Plasma + niri desktop (feature `_nok`) and its action script, kept apart so
+  it can be archived as a whole.
 - `filters.py`: template helpers for configs derived from other configs (needs Python 3.11+).
 - `scripts/`: run by dotdrop actions after an install that changed something; must be safe to
   re-run.
@@ -52,8 +54,8 @@ dotdrop files                           # what this machine gets
 dotdrop compare                         # diff the installed files against the repo
 dotdrop install                         # apply
 dotdrop update ~/.config/niri           # copy local edits back into the repo
-dotdrop import -p _niri ~/.config/foo   # start managing foo as part of a feature
-dotdrop uninstall -p _plasma            # delete a feature's files from this machine
+dotdrop import -p _cli ~/.config/foo    # start managing foo as part of a feature
+dotdrop uninstall -p _nok               # delete a feature's files from this machine
 ```
 
 ## notes

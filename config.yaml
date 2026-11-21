@@ -7,14 +7,16 @@ config:
   - filters.py
   ignore_missing_in_dotdrop: true
   import_variables:
-  - ~/.config/dotfiles/local.yaml:optional
+  - ~/.config/dotdrop/local.yaml:optional
   prompt: true
+  workdir: ~/.local/state/dotdrop
 variables:
   has_drawio: false
   hunk_radicle: ''
+  nok_scripts: '{{@@ _dotdrop_dotpath @@}}/nok/scripts'
   scripts: '{{@@ dirname(_dotdrop_cfgpath) @@}}/scripts'
 actions:
-  kded-gtkconfig-autoload: sh "{{@@ scripts @@}}/kded-gtkconfig-autoload.sh"
+  nok-kded-gtkconfig: sh "{{@@ nok_scripts @@}}/kded-gtkconfig-autoload.sh"
   sysctl-ttl-hoplimit: sh "{{@@ scripts @@}}/sysctl-ttl-hoplimit.sh"
 dotfiles:
   f_zprofile:
@@ -112,47 +114,47 @@ dotfiles:
   d_xkb:
     src: config/xkb
     dst: ~/.config/xkb
-  d_plasma-workspace:
-    src: config/plasma-workspace
+  d_nok_plasma-workspace:
+    src: nok/config/plasma-workspace
     dst: ~/.config/plasma-workspace
-  f_kxkbrc:
-    src: config/kxkbrc
+  f_nok_kxkbrc:
+    src: nok/config/kxkbrc
     dst: ~/.config/kxkbrc
-  f_org.kde.xwaylandvideobridge.desktop:
-    src: config/autostart/org.kde.xwaylandvideobridge.desktop
+  f_nok_org.kde.xwaylandvideobridge.desktop:
+    src: nok/config/autostart/org.kde.xwaylandvideobridge.desktop
     dst: ~/.config/autostart/org.kde.xwaylandvideobridge.desktop
-  d_niri:
-    src: config/niri
+  d_nok_niri:
+    src: nok/config/niri
     dst: ~/.config/niri
-  f_blueman.desktop:
-    src: config/autostart/blueman.desktop
+  f_nok_blueman.desktop:
+    src: nok/config/autostart/blueman.desktop
     dst: ~/.config/autostart/blueman.desktop
-  f_niri-portals.conf:
-    src: config/xdg-desktop-portal/niri-portals.conf
+  f_nok_niri-portals.conf:
+    src: nok/config/xdg-desktop-portal/niri-portals.conf
     dst: ~/.config/xdg-desktop-portal/niri-portals.conf
-  f_org.freedesktop.secrets.service:
-    src: local/share/dbus-1/services/org.freedesktop.secrets.service
+  f_nok_org.freedesktop.secrets.service:
+    src: nok/local/share/dbus-1/services/org.freedesktop.secrets.service
     dst: ~/.local/share/dbus-1/services/org.freedesktop.secrets.service
-  f_20-qt.conf:
-    src: config/environment.d/20-qt.conf
+  f_nok_20-qt.conf:
+    src: nok/config/environment.d/20-qt.conf
     dst: ~/.config/environment.d/20-qt.conf
-  f_kde-gtkconfig.desktop:
-    src: config/autostart/kde-gtkconfig.desktop
+  f_nok_kde-gtkconfig.desktop:
+    src: nok/config/autostart/kde-gtkconfig.desktop
     dst: ~/.config/autostart/kde-gtkconfig.desktop
-  d_waybar:
-    src: config/waybar
+  d_nok_waybar:
+    src: nok/config/waybar
     dst: ~/.config/waybar
-  d_mako:
-    src: config/mako
+  d_nok_mako:
+    src: nok/config/mako
     dst: ~/.config/mako
-  d_rofi:
-    src: config/rofi
+  d_nok_rofi:
+    src: nok/config/rofi
     dst: ~/.config/rofi
-  d_fuzzel:
-    src: config/fuzzel
+  d_nok_fuzzel:
+    src: nok/config/fuzzel
     dst: ~/.config/fuzzel
-  f_cliphist-rofi-img:
-    src: bin/cliphist-rofi-img
+  f_nok_cliphist-rofi-img:
+    src: nok/bin/cliphist-rofi-img
     dst: ~/bin/cliphist-rofi-img
   d_containers_systemd:
     src: config/containers/systemd
@@ -225,34 +227,25 @@ profiles:
     dotfiles:
     - f_10-xdg.conf
     - d_xkb
-  _plasma:
-    description: KDE Plasma session
+  _nok:
+    description: Plasma + niri desktop (waybar shell, KDE glue); to be archived
     dotfiles:
-    - d_plasma-workspace
-    - f_kxkbrc
-    - f_org.kde.xwaylandvideobridge.desktop
-  _niri:
-    description: niri compositor
-    dotfiles:
-    - d_niri
-    - f_blueman.desktop
-  _niri-on-kde:
-    description: niri using Plasma services (kwallet, kde portal, kded)
-    dotfiles:
-    - f_niri-portals.conf
-    - f_org.freedesktop.secrets.service
-    - f_20-qt.conf
-    - f_kde-gtkconfig.desktop
+    - d_nok_plasma-workspace
+    - f_nok_kxkbrc
+    - f_nok_org.kde.xwaylandvideobridge.desktop
+    - d_nok_niri
+    - f_nok_blueman.desktop
+    - f_nok_niri-portals.conf
+    - f_nok_org.freedesktop.secrets.service
+    - f_nok_20-qt.conf
+    - f_nok_kde-gtkconfig.desktop
+    - d_nok_waybar
+    - d_nok_mako
+    - d_nok_rofi
+    - d_nok_fuzzel
+    - f_nok_cliphist-rofi-img
     actions:
-    - kded-gtkconfig-autoload
-  _shell-waybar:
-    description: niri desktop shell (waybar, mako, rofi, fuzzel, cliphist)
-    dotfiles:
-    - d_waybar
-    - d_mako
-    - d_rofi
-    - d_fuzzel
-    - f_cliphist-rofi-img
+    - nok-kded-gtkconfig
   _services:
     description: litellm container, radicle node, sysctl TTL
     dotfiles:
@@ -282,10 +275,7 @@ profiles:
     - _gui-apps
     - _drawio
     - _linux-session
-    - _plasma
-    - _niri
-    - _niri-on-kde
-    - _shell-waybar
+    - _nok
     - _services
     - _agentbox-host
     - _logitech
