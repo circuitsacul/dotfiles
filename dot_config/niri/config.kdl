@@ -108,7 +108,7 @@ input {
 }
 
 output "HDMI-A-1" {
-    scale 1.5
+    scale 1.75
 }
 
 // Settings that influence how windows are positioned and sized.
@@ -341,10 +341,10 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 // https://niri-wm.github.io/niri/Configuration:-Animations
 animations {
     // Uncomment to turn off all animations.
-    // off
+    off
 
     // Slow down all animations by this factor. Values below 1 speed them up instead.
-    slowdown 0.2
+    // slowdown 0.2
 }
 
 // Window rules let you adjust behavior for individual windows.
@@ -367,14 +367,6 @@ window-rule {
     // - host Firefox (app-id is "firefox")
     // - Flatpak Firefox (app-id is "org.mozilla.firefox")
     match app-id=r#"firefox$"# title="^Picture-in-Picture$"
-    open-floating true
-}
-
-// Keep Flameshot's brief startup window from shifting the tiles.
-// https://github.com/niri-wm/niri/issues/2831#issuecomment-3550475595
-window-rule {
-    match app-id="^flameshot$"
-    open-fullscreen false
     open-floating true
 }
 
