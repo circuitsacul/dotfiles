@@ -20,7 +20,7 @@
 [commit]
 	gpgsign = {{@@ git.gpgsign | lower @@}}
 [user]
-	email = "{{@@ git.email @@}}"
-	name = "{{@@ git.name @@}}"
+	email = {{@@ git.email | gitquote @@}}
+	name = {{@@ git.name | gitquote @@}}
 [init]
-	defaultBranch = "{{@@ git.defaultBranch @@}}"
+	defaultBranch = {{@@ git.defaultBranch | gitquote @@}}

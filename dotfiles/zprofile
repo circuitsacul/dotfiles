@@ -13,5 +13,5 @@ export PATH="$HOME/.local/bin:$PATH"
 {%@@ endif @@%}
 
 # Let a bare `dotdrop` find this repo and this machine's profile.
-export DOTDROP_CONFIG="{{@@ _dotdrop_cfgpath @@}}"
-export DOTDROP_PROFILE="{{@@ profile @@}}"
+export DOTDROP_CONFIG={{@@ _dotdrop_cfgpath | shquote @@}}
+export DOTDROP_PROFILE={{@@ profile | shquote @@}}

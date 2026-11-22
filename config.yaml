@@ -6,15 +6,14 @@ config:
   filter_file:
   - filters.py
   import_variables:
-  - ~/.config/dotdrop/local.yaml:optional
-  prompt: true
+  - ~/.config/dotdrop/local.yaml
   workdir: ~/.local/state/dotdrop
 variables:
   has_drawio: false
   hunk_radicle: ''
 actions:
-  post:
-    run-installed-sh: 'sh {{@@ _dotfile_abs_dst | shquote @@}}'
+  pre:
+    run-source-sh: 'sh {{@@ _dotfile_abs_src | shquote @@}}'
 trans_update:
   _gpg_encrypt: gpg --symmetric --output - -- "{0}" > "{1}"
 trans_install:
@@ -172,7 +171,7 @@ dotfiles:
   f_nok_kded_setup:
     src: _nok/scripts/kded-gtkconfig-autoload.sh
     dst: ~/.local/libexec/dotfiles/kded-gtkconfig-autoload.sh
-    actions: [run-installed-sh]
+    actions: [run-source-sh]
   f_litellm.container:
     src: config/containers/systemd/litellm.container
     dst: ~/.config/containers/systemd/litellm.container
@@ -192,7 +191,7 @@ dotfiles:
   f_sysctl_ttl_setup:
     src: _scripts/sysctl-ttl-hoplimit.sh
     dst: ~/.local/libexec/dotfiles/sysctl-ttl-hoplimit.sh
-    actions: [run-installed-sh]
+    actions: [run-source-sh]
   d_agentbox:
     src: config/agentbox
     dst: ~/.config/agentbox

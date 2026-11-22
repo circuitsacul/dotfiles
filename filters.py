@@ -62,6 +62,13 @@ def reject_json_containing(items: Iterable[Any], needle: str) -> list[Any]:
     return [item for item in items if needle not in json.dumps(item)]
 
 
+def gitquote(value: str) -> str:
+    """Double-quote a Git config value using Git's escape sequences."""
+
+    escapes = str.maketrans({'\\': r'\\', '"': r'\"', '\n': r'\n', '\t': r'\t', '\b': r'\b'})
+    return '"' + str(value).translate(escapes) + '"'
+
+
 def shquote(value: str) -> str:
     """Single-quote value for a POSIX shell."""
 
