@@ -189,11 +189,6 @@ dotfiles:
   f_solaar_rules:
     src: config/solaar/rules.yaml
     dst: ~/.config/solaar/rules.yaml
-  f_solaar_config:
-    src: config/solaar/config.yaml.gpg
-    dst: ~/.config/solaar/config.yaml
-    trans_install: _gpg_decrypt
-    trans_update: _gpg_encrypt
   f_pi_APPEND_SYSTEM.md:
     src: pi/agent/APPEND_SYSTEM.md
     dst: ~/.pi/agent/APPEND_SYSTEM.md
@@ -320,7 +315,6 @@ profiles:
     description: solaar rules
     dotfiles:
     - f_solaar_rules
-    - f_solaar_config
   _pi:
     description: pi agent config for agentbox
     dotfiles:
