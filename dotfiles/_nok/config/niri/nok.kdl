@@ -5,18 +5,8 @@ environment {
     QT_QPA_PLATFORMTHEME "kde"
 }
 
-// This line starts waybar, a commonly used bar for Wayland compositors.
-spawn-at-startup "waybar"
 spawn-at-startup "/usr/libexec/pam_kwallet_init"
-spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
-spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
 
 binds {
     Mod+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
-    Mod+Return hotkey-overlay-title="Run an Application: rofi (trial)" { spawn "rofi" "-show" "drun"; }
-    Mod+Shift+Return hotkey-overlay-title="Clipboard History: rofi" { spawn-sh "rofi -modi clipboard:$HOME/bin/cliphist-rofi-img -show clipboard -show-icons -theme clipboard"; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
-
-    Mod+BackSpace hotkey-overlay-title="Dismiss Notification" { spawn "makoctl" "dismiss"; }
-    Mod+Shift+BackSpace hotkey-overlay-title="Dismiss All Notifications" { spawn "makoctl" "dismiss" "--all"; }
 }

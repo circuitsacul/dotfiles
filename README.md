@@ -13,7 +13,9 @@ Personal dotfiles managed with [dotdrop](https://dotdrop.readthedocs.io).
 - `dotfiles/`: The files, generally under their real names.
 - `dotfiles/_machine`: Machine-specific files, where two machines install different files to the
   same path.
-- `dotfiles/_nok`: KDE Plasma + niri setup (feature `_nok`); to be archived.
+- `dotfiles/_nok`: Plasma coexistence and the Fuzzel launcher (`Mod+Space`) for niri.
+- `_noctalia`: independent shell feature for `home`; see `dotfiles/config/noctalia/` and
+  `dotfiles/config/niri/noctalia-shell.kdl`. `Mod+Return` opens the Noctalia launcher.
 - `filters.py`: template helpers for configs derived from other configs (needs Python 3.11+).
 - `dotfiles/_scripts`, `dotfiles/_nok/scripts`: Idempotent scripts, run by `dotdrop install` when
   new or changed (when opted-in to by profile).

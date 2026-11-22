@@ -664,7 +664,12 @@ binds {
 }
 
 // Optional overrides; conflicts favor these.
-// - nok.kdl: plasma coexistence, waybar, etc.
+// - nok.kdl: Plasma coexistence and Fuzzel launcher
+// - noctalia-shell.kdl: shell startup and shortcuts (not the generated theme)
 // - machine.kdl: machine-specific settings
 include optional=true "nok.kdl"
+include optional=true "noctalia-shell.kdl"
 include optional=true "machine.kdl"
+
+// Noctalia theme export
+include optiona=true "noctalia.kdl"

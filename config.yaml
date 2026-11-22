@@ -13,7 +13,7 @@ variables:
   hunk_radicle: ''
 actions:
   pre:
-    run-source-sh: 'sh {{@@ _dotfile_abs_src | shquote @@}}'
+    run-source-sh: sh {{@@ _dotfile_abs_src | shquote @@}}
 trans_update:
   _gpg_encrypt: gpg --symmetric --output - -- "{0}" > "{1}"
 trans_install:
@@ -126,6 +126,12 @@ dotfiles:
   f_niri_machine_home.kdl:
     src: _machine/niri_home.kdl
     dst: ~/.config/niri/machine.kdl
+  f_noctalia_config.toml:
+    src: config/noctalia/config.toml
+    dst: ~/.config/noctalia/config.toml
+  f_niri_noctalia-shell.kdl:
+    src: config/niri/noctalia-shell.kdl
+    dst: ~/.config/niri/noctalia-shell.kdl
   d_nok_plasma-workspace:
     src: _nok/config/plasma-workspace
     dst: ~/.config/plasma-workspace
@@ -138,9 +144,6 @@ dotfiles:
   f_nok_niri_nok.kdl:
     src: _nok/config/niri/nok.kdl
     dst: ~/.config/niri/nok.kdl
-  f_nok_blueman.desktop:
-    src: _nok/config/autostart/blueman.desktop
-    dst: ~/.config/autostart/blueman.desktop
   f_nok_niri-portals.conf:
     src: _nok/config/xdg-desktop-portal/niri-portals.conf
     dst: ~/.config/xdg-desktop-portal/niri-portals.conf
@@ -153,21 +156,9 @@ dotfiles:
   f_nok_kde-gtkconfig.desktop:
     src: _nok/config/autostart/kde-gtkconfig.desktop
     dst: ~/.config/autostart/kde-gtkconfig.desktop
-  d_nok_waybar:
-    src: _nok/config/waybar
-    dst: ~/.config/waybar
-  d_nok_mako:
-    src: _nok/config/mako
-    dst: ~/.config/mako
-  d_nok_rofi:
-    src: _nok/config/rofi
-    dst: ~/.config/rofi
   d_nok_fuzzel:
     src: _nok/config/fuzzel
     dst: ~/.config/fuzzel
-  f_nok_cliphist-rofi-img:
-    src: _nok/bin/cliphist-rofi-img
-    dst: ~/bin/cliphist-rofi-img
   f_nok_kded_setup:
     src: _nok/scripts/kded-gtkconfig-autoload.sh
     dst: ~/.local/libexec/dotfiles/kded-gtkconfig-autoload.sh
@@ -295,23 +286,23 @@ profiles:
     dotfiles:
     - f_niri_config.kdl
   _nok:
-    description: Plasma + niri desktop (waybar shell, KDE glue); to be archived
+    description: niri on Plasma (KDE integration and Fuzzel launcher)
     dotfiles:
     - d_nok_plasma-workspace
     - f_nok_kxkbrc
     - f_nok_org.kde.xwaylandvideobridge.desktop
     - f_nok_niri_nok.kdl
-    - f_nok_blueman.desktop
     - f_nok_niri-portals.conf
     - f_nok_org.freedesktop.secrets.service
     - f_nok_20-qt.conf
     - f_nok_kde-gtkconfig.desktop
-    - d_nok_waybar
-    - d_nok_mako
-    - d_nok_rofi
     - d_nok_fuzzel
-    - f_nok_cliphist-rofi-img
     - f_nok_kded_setup
+  _noctalia:
+    description: Noctalia desktop shell for niri
+    dotfiles:
+    - f_noctalia_config.toml
+    - f_niri_noctalia-shell.kdl
   _services:
     description: litellm container, radicle node, sysctl TTL
     dotfiles:
@@ -355,6 +346,7 @@ profiles:
     - _linux-session
     - _niri
     - _nok
+    - _noctalia
     - _services
     - _agentbox-host
     - _logitech
