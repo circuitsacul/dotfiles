@@ -195,10 +195,6 @@ dotfiles:
   d_agentbox:
     src: config/agentbox
     dst: ~/.config/agentbox
-    cmpignore: &agentbox_ignore
-    - config.json.lock
-    upignore: *agentbox_ignore
-    instignore: *agentbox_ignore
   f_solaar_rules:
     src: config/solaar/rules.yaml
     dst: ~/.config/solaar/rules.yaml

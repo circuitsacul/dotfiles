@@ -2,7 +2,7 @@
 # Open the notebook's yhx session (see usage below).
 set -euo pipefail
 
-# Override in ~/.config/dotfiles/local.yaml:
+# Override in ~/.config/dotdrop/local.yaml:
 #   variables:
 #     notebook:
 #       moxide: "..."  # markdown-oxide vault (holds .moxide.toml)

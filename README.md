@@ -15,7 +15,8 @@ Personal dotfiles managed with [dotdrop](https://dotdrop.readthedocs.io).
   same path.
 - `dotfiles/_nok`: KDE Plasma + niri setup (feature `_nok`); to be archived.
 - `filters.py`: template helpers for configs derived from other configs (needs Python 3.11+).
-- `scripts/`: Indempotent scripts executed after install (when opted-in to by profile).
+- `dotfiles/_scripts`, `dotfiles/_nok/scripts`: Idempotent scripts, run by `dotdrop install` when
+  new or changed (when opted-in to by profile).
 - `manual/`, `archive/`: not installed.
 
 ## Setup
@@ -39,7 +40,7 @@ Personal dotfiles managed with [dotdrop](https://dotdrop.readthedocs.io).
        root: /home/you/notebook/moxide
    ```
 
-3. First install needs to specific config and profile:
+3. First install needs to specify config and profile:
 
    ```sh
    dotdrop install -c /this/repo/config.yaml -p <profile ('home')>
@@ -75,8 +76,8 @@ dotdrop uninstall -p _nok
 
 ## Notes
 
-- Templates use `{{@@ var @@}}`/`{%@@ if x @@x}`.
+- Templates use `{{@@ var @@}}`/`{%@@ if x @@%}`.
 - `update` skips template files; argument is the `dst`, not the path inside the repo.
-- `import` rewrites `config.yaml`, dropping commits. `description:` is left alone.
+- `import` rewrites `config.yaml`, dropping comments. `description:` is left alone.
 - A typo in `include:` is only a warning.
 - Dropping a feature from a machine leaves its files behind until `uninstall -p _feature`.
