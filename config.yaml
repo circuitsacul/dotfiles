@@ -12,11 +12,9 @@ config:
 variables:
   has_drawio: false
   hunk_radicle: ''
-  nok_scripts: '{{@@ _dotdrop_dotpath @@}}/_nok/scripts'
-  scripts: '{{@@ dirname(_dotdrop_cfgpath) @@}}/scripts'
 actions:
-  nok-kded-gtkconfig: sh "{{@@ nok_scripts @@}}/kded-gtkconfig-autoload.sh"
-  sysctl-ttl-hoplimit: sh "{{@@ scripts @@}}/sysctl-ttl-hoplimit.sh"
+  post:
+    run-installed-sh: 'sh {{@@ _dotfile_abs_dst | shquote @@}}'
 trans_update:
   _gpg_encrypt: gpg --symmetric --output - -- "{0}" > "{1}"
 trans_install:
@@ -171,6 +169,10 @@ dotfiles:
   f_nok_cliphist-rofi-img:
     src: _nok/bin/cliphist-rofi-img
     dst: ~/bin/cliphist-rofi-img
+  f_nok_kded_setup:
+    src: _nok/scripts/kded-gtkconfig-autoload.sh
+    dst: ~/.local/libexec/dotfiles/kded-gtkconfig-autoload.sh
+    actions: [run-installed-sh]
   f_litellm.container:
     src: config/containers/systemd/litellm.container
     dst: ~/.config/containers/systemd/litellm.container
@@ -187,6 +189,10 @@ dotfiles:
   f_radicle-node.service:
     src: config/systemd/user/radicle-node.service
     dst: ~/.config/systemd/user/radicle-node.service
+  f_sysctl_ttl_setup:
+    src: _scripts/sysctl-ttl-hoplimit.sh
+    dst: ~/.local/libexec/dotfiles/sysctl-ttl-hoplimit.sh
+    actions: [run-installed-sh]
   d_agentbox:
     src: config/agentbox
     dst: ~/.config/agentbox
@@ -310,8 +316,7 @@ profiles:
     - d_nok_rofi
     - d_nok_fuzzel
     - f_nok_cliphist-rofi-img
-    actions:
-    - nok-kded-gtkconfig
+    - f_nok_kded_setup
   _services:
     description: litellm container, radicle node, sysctl TTL
     dotfiles:
@@ -320,8 +325,7 @@ profiles:
     - f_litellm_config.yaml
     - f_litellm.env
     - f_radicle-node.service
-    actions:
-    - sysctl-ttl-hoplimit
+    - f_sysctl_ttl_setup
   _agentbox-host:
     description: agentbox config for the machine that runs the boxes
     dotfiles:
