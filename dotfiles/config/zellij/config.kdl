@@ -256,7 +256,7 @@ terminal {
     font "JetBrainsMono Nerd Font Mono"
     font_size 12
     startup_mode "windowed"
-    opacity 0.93
+    opacity 0.9
     blur true
     opacity_mode "everything"
 }
