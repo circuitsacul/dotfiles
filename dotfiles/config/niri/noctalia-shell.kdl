@@ -2,8 +2,12 @@ spawn-at-startup "noctalia"
 
 binds {
     Mod+Space { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
-    Mod+Return { spawn "noctalia" "msg" "panel-open" "control-center" "notifications"; }
-    Mod+Shift+Return { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
+    Mod+Shift+Return { spawn "noctalia" "msg" "panel-open" "control-center" "notifications"; }
+    Mod+Return { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
     Super+Alt+L { spawn "noctalia" "msg" "session" "lock"; }
     Mod+Shift+BackSpace { spawn "noctalia" "msg" "notification-clear-active"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "noctalia" "msg" "brightness-up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "noctalia" "msg" "brightness-down"; }
+    Print { spawn "noctalia" "msg" "screenshot-region"; }
+    Ctrl+Print { spawn "noctalia" "msg" "screenshot-fullscreen"; }
 }

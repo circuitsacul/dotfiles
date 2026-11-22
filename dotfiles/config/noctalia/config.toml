@@ -6,6 +6,19 @@ capsule_radius = 8
 concave_edge_corners = false
 padding = 4
 
+[brightness]
+enable_ddcutil = true
+
+[idle.behavior.lock]
+enabled = true
+timeout = 600
+action = "lock"
+
+[idle.behavior.suspend]
+enabled = true
+timeout = 1800
+action = "lock_and_suspend"
+
 [lockscreen]
 transition = []
 transition_duration = 1200
@@ -27,6 +40,12 @@ niri_overview_type_to_launch_enabled = true
     [shell.panel]
     open_near_click_control_center = true
     transparency_mode = "glass"
+
+    [shell.screenshot]
+    annotate = true
+    confirm_region = true
+    copy_on_close = true
+    directory = "~/Pictures/Screenshots"
 
 [theme]
 builtin = "Catppuccin"
