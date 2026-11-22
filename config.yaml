@@ -18,6 +18,10 @@ variables:
 actions:
   nok-kded-gtkconfig: sh "{{@@ nok_scripts @@}}/kded-gtkconfig-autoload.sh"
   sysctl-ttl-hoplimit: sh "{{@@ scripts @@}}/sysctl-ttl-hoplimit.sh"
+trans_update:
+  _gpg_encrypt: gpg --symmetric --output - -- "{0}" > "{1}"
+trans_install:
+  _gpg_decrypt: gpg --decrypt --output - -- "{0}" > "{1}"
 dotfiles:
   f_zprofile:
     src: zprofile
@@ -178,9 +182,14 @@ dotfiles:
   d_agentbox:
     src: config/agentbox
     dst: ~/.config/agentbox
-  d_solaar:
-    src: config/solaar
-    dst: ~/.config/solaar
+  f_solaar_rules:
+    src: config/solaar/rules.yaml
+    dst: ~/.config/solaar/rules.yaml
+  f_solaar_config:
+    src: config/solaar/config.yaml.gpg
+    dst: ~/.config/solaar/config.yaml
+    trans_install: _gpg_decrypt
+    trans_update: _gpg_encrypt
   d_pi:
     src: pi
     dst: ~/.pi
@@ -274,7 +283,8 @@ profiles:
   _logitech:
     description: solaar rules
     dotfiles:
-    - d_solaar
+    - f_solaar_rules
+    - f_solaar_config
   _pi:
     description: pi agent config for agentbox
     dotfiles:
