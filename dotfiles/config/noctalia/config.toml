@@ -9,23 +9,38 @@ padding = 4
 [brightness]
 enable_ddcutil = true
 
+[control_center]
+sidebar = "full"
+sidebar_section = "full"
+
 [idle.behavior.lock]
+action = "lock"
 enabled = true
 timeout = 600
-action = "lock"
 
 [idle.behavior.suspend]
+action = "lock_and_suspend"
 enabled = true
 timeout = 1800
-action = "lock_and_suspend"
+
+[keybinds]
+down = [ "Down", "Alt+e" ]
+left = [ "Left", "Alt+n" ]
+right = [ "Right", "Alt+o" ]
+up = [ "Up", "Alt+i" ]
 
 [lockscreen]
 transition = []
 transition_duration = 1200
 
+[nightlight]
+enabled = true
+
 [shell]
 clipboard_enabled = true
+niri_overview_close_on_launch_enabled = true
 niri_overview_type_to_launch_enabled = true
+polkit_agent = true
 
     [shell.animation]
     enabled = false
@@ -38,14 +53,24 @@ niri_overview_type_to_launch_enabled = true
     compact = true
 
     [shell.panel]
+    clipboard_position = "auto"
+    control_center_placement = "floating"
+    launcher_position = "auto"
+    open_near_click_clipboard = true
     open_near_click_control_center = true
+    open_near_click_launcher = true
+    open_near_click_session = true
+    open_near_click_wallpaper = true
+    session_placement = "floating"
     transparency_mode = "glass"
+    wallpaper_placement = "floating"
 
     [shell.screenshot]
     annotate = true
     confirm_region = true
     copy_on_close = true
     directory = "~/Pictures/Screenshots"
+    skip_annotate_on_copy_save = true
 
 [theme]
 builtin = "Catppuccin"
@@ -56,7 +81,7 @@ wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "gtk3", "gtk4", "niri", "qt" ]
-    enable_community_templates = false
+    enable_community_templates = true
 
 [wallpaper]
 transition_duration = 3000
@@ -64,6 +89,12 @@ transition_duration = 3000
     [wallpaper.automation]
     enabled = true
     recursive = true
+
+[widget.clock]
+format = "{:%H:%M %a, %b %-d}"
+
+[widget.media]
+hide_when_no_media = true
 
 [widget.tray]
 drawer_columns = 5
