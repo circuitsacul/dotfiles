@@ -6,7 +6,7 @@ animations = false
 
 {%@@ if hunk_radicle @@%}
 [extensions]
-paths = [{{@@ hunk_radicle | tojson @@}}]
+{{@@ {'paths': [hunk_radicle]} | to_toml @@}}
 
 {%@@ endif @@%}
 [keybindings]

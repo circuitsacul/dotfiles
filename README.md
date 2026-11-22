@@ -20,7 +20,7 @@ Personal dotfiles managed with [dotdrop](https://dotdrop.readthedocs.io).
 
 ## Setup
 
-1. `uv tool instal dotdrop` (or `brew install dotdrop`)
+1. `uv tool install dotdrop` (or `brew install dotdrop`)
 2. Write `~/.config/dotdrop/local.yaml`:
    ```yaml
    variables:
@@ -64,7 +64,7 @@ dotdrop compare
 dotdrop install
 
 # sync local changes back into the repo
-dotdrop update ~/.config/niri
+dotdrop update ~/.config/niri/config.kdl
 
 # track a local file as part of a feature
 dotdrop import -p _cli ~/.config/foo
