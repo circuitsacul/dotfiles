@@ -156,9 +156,6 @@ dotfiles:
   f_nok_kde-gtkconfig.desktop:
     src: _nok/config/autostart/kde-gtkconfig.desktop
     dst: ~/.config/autostart/kde-gtkconfig.desktop
-  d_nok_fuzzel:
-    src: _nok/config/fuzzel
-    dst: ~/.config/fuzzel
   f_nok_kded_setup:
     src: _nok/scripts/kded-gtkconfig-autoload.sh
     dst: ~/.local/libexec/dotfiles/kded-gtkconfig-autoload.sh
@@ -281,7 +278,7 @@ profiles:
     dotfiles:
     - f_niri_config.kdl
   _nok:
-    description: niri on Plasma (KDE integration and Fuzzel launcher)
+    description: KDE integration for niri
     dotfiles:
     - d_nok_plasma-workspace
     - f_nok_kxkbrc
@@ -291,7 +288,6 @@ profiles:
     - f_nok_org.freedesktop.secrets.service
     - f_nok_20-qt.conf
     - f_nok_kde-gtkconfig.desktop
-    - d_nok_fuzzel
     - f_nok_kded_setup
   _noctalia:
     description: Noctalia desktop shell for niri

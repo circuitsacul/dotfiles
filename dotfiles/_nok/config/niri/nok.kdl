@@ -6,7 +6,3 @@ environment {
 }
 
 spawn-at-startup "/usr/libexec/pam_kwallet_init"
-
-binds {
-    Mod+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
-}

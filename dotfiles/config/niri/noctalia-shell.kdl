@@ -1,7 +1,8 @@
 spawn-at-startup "noctalia"
 
 binds {
-    Mod+Return { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+Space { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+Return { spawn "noctalia" "msg" "panel-open" "control-center" "notifications"; }
     Mod+Shift+Return { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
     Super+Alt+L { spawn "noctalia" "msg" "session" "lock"; }
     Mod+Shift+BackSpace { spawn "noctalia" "msg" "notification-clear-active"; }

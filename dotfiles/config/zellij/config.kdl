@@ -256,6 +256,8 @@ terminal {
     font "JetBrainsMono Nerd Font Mono"
     font_size 12
     startup_mode "windowed"
+    opacity 0.9
+    blur true
 }
 web_client {
     font "monospace"
