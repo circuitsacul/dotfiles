@@ -202,9 +202,42 @@ dotfiles:
     dst: ~/.config/solaar/config.yaml
     trans_install: _gpg_decrypt
     trans_update: _gpg_encrypt
-  d_pi:
-    src: pi
-    dst: ~/.pi
+  f_pi_APPEND_SYSTEM.md:
+    src: pi/agent/APPEND_SYSTEM.md
+    dst: ~/.pi/agent/APPEND_SYSTEM.md
+  f_pi_models.json:
+    src: pi/agent/models.json
+    dst: ~/.pi/agent/models.json
+  f_pi_mypi-agents_settings.json:
+    src: pi/agent/mypi-agents/settings.json
+    dst: ~/.pi/agent/mypi-agents/settings.json
+  f_pi_mypi-bindings_settings.json:
+    src: pi/agent/mypi-bindings/settings.json
+    dst: ~/.pi/agent/mypi-bindings/settings.json
+  f_pi_mypi-bridge-claude_config.json:
+    src: pi/agent/mypi-bridge-claude/config.json
+    dst: ~/.pi/agent/mypi-bridge-claude/config.json
+  f_pi_mypi-web.json:
+    src: pi/agent/mypi-web.json
+    dst: ~/.pi/agent/mypi-web.json
+  f_pi_openai-tier.json:
+    src: pi/agent/openai-tier.json
+    dst: ~/.pi/agent/openai-tier.json
+  f_pi_openai-verbosity.json:
+    src: pi/agent/openai-verbosity.json
+    dst: ~/.pi/agent/openai-verbosity.json
+  f_pi_pane-title.json:
+    src: pi/agent/pane-title.json
+    dst: ~/.pi/agent/pane-title.json
+  d_pi_sections:
+    src: pi/agent/sections
+    dst: ~/.pi/agent/sections
+  f_pi_settings.json:
+    src: pi/agent/settings.json
+    dst: ~/.pi/agent/settings.json
+  f_pi_catppuccin-mocha-peach.json:
+    src: pi/agent/themes/catppuccin-mocha-peach.json
+    dst: ~/.pi/agent/themes/catppuccin-mocha-peach.json
 profiles:
   _cli:
     description: shell, git, helix, yazi, zellij, lazygit, hunk, tmux, pandoc
@@ -301,7 +334,18 @@ profiles:
   _pi:
     description: pi agent config for agentbox
     dotfiles:
-    - d_pi
+    - f_pi_APPEND_SYSTEM.md
+    - f_pi_models.json
+    - f_pi_mypi-agents_settings.json
+    - f_pi_mypi-bindings_settings.json
+    - f_pi_mypi-bridge-claude_config.json
+    - f_pi_mypi-web.json
+    - f_pi_openai-tier.json
+    - f_pi_openai-verbosity.json
+    - f_pi_pane-title.json
+    - d_pi_sections
+    - f_pi_settings.json
+    - f_pi_catppuccin-mocha-peach.json
   home:
     description: home desktop (Fedora, Plasma + niri)
     include:
