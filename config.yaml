@@ -160,19 +160,6 @@ dotfiles:
     src: _nok/scripts/kded-gtkconfig-autoload.sh
     dst: ~/.local/libexec/dotfiles/kded-gtkconfig-autoload.sh
     actions: [run-source-sh]
-  f_litellm.container:
-    src: config/containers/systemd/litellm.container
-    dst: ~/.config/containers/systemd/litellm.container
-  f_litellm.network:
-    src: config/containers/systemd/litellm.network
-    dst: ~/.config/containers/systemd/litellm.network
-  f_litellm_config.yaml:
-    src: config/litellm/config.yaml
-    dst: ~/.config/litellm/config.yaml
-  f_litellm.env:
-    src: config/litellm/litellm.env
-    dst: ~/.config/litellm/litellm.env
-    chmod: '600'
   f_radicle-node.service:
     src: config/systemd/user/radicle-node.service
     dst: ~/.config/systemd/user/radicle-node.service
@@ -295,12 +282,8 @@ profiles:
     - f_noctalia_config.toml
     - f_niri_noctalia-shell.kdl
   _services:
-    description: litellm container, radicle node, sysctl TTL
+    description: radicle node, sysctl TTL
     dotfiles:
-    - f_litellm.container
-    - f_litellm.network
-    - f_litellm_config.yaml
-    - f_litellm.env
     - f_radicle-node.service
     - f_sysctl_ttl_setup
   _agentbox-host:

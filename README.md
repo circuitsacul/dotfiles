@@ -32,9 +32,6 @@ Personal dotfiles managed with [dotdrop](https://dotdrop.readthedocs.io).
        email: you@example.com
        gpgsign: true
        defaultBranch: master
-     # only needed by the _services feature
-     litellm_master_key: sk-litellm-secret
-     fireworks_api_key: fw-...
      # optional
      hunk_radicle: /home/you/dev/hunk-radicle
      notebook:
