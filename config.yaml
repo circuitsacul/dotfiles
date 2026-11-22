@@ -5,7 +5,6 @@ config:
   dotpath: dotfiles
   filter_file:
   - filters.py
-  ignore_missing_in_dotdrop: true
   import_variables:
   - ~/.config/dotdrop/local.yaml:optional
   prompt: true
@@ -26,18 +25,24 @@ dotfiles:
   f_zprofile:
     src: zprofile
     dst: ~/.zprofile
-  d_zfunc:
-    src: zfunc
-    dst: ~/.zfunc
+  f_zfunc_git_wt:
+    src: zfunc/_git_wt
+    dst: ~/.zfunc/_git_wt
+  f_zfunc_git_wtr:
+    src: zfunc/_git_wtr
+    dst: ~/.zfunc/_git_wtr
   f_gitconfig:
     src: gitconfig
     dst: ~/.gitconfig
   f_justfile:
     src: justfile
     dst: ~/justfile
-  d_git:
-    src: config/git
-    dst: ~/.config/git
+  f_git_attributes:
+    src: config/git/attributes
+    dst: ~/.config/git/attributes
+  f_git_config:
+    src: config/git/config
+    dst: ~/.config/git/config
   d_helix:
     src: config/helix
     dst: ~/.config/helix
@@ -118,9 +123,9 @@ dotfiles:
   d_xkb:
     src: config/xkb
     dst: ~/.config/xkb
-  d_niri:
-    src: config/niri
-    dst: ~/.config/niri
+  f_niri_config.kdl:
+    src: config/niri/config.kdl
+    dst: ~/.config/niri/config.kdl
   f_niri_machine_home.kdl:
     src: _machine/niri_home.kdl
     dst: ~/.config/niri/machine.kdl
@@ -166,9 +171,12 @@ dotfiles:
   f_nok_cliphist-rofi-img:
     src: _nok/bin/cliphist-rofi-img
     dst: ~/bin/cliphist-rofi-img
-  d_containers_systemd:
-    src: config/containers/systemd
-    dst: ~/.config/containers/systemd
+  f_litellm.container:
+    src: config/containers/systemd/litellm.container
+    dst: ~/.config/containers/systemd/litellm.container
+  f_litellm.network:
+    src: config/containers/systemd/litellm.network
+    dst: ~/.config/containers/systemd/litellm.network
   f_litellm_config.yaml:
     src: config/litellm/config.yaml
     dst: ~/.config/litellm/config.yaml
@@ -182,6 +190,10 @@ dotfiles:
   d_agentbox:
     src: config/agentbox
     dst: ~/.config/agentbox
+    cmpignore: &agentbox_ignore
+    - config.json.lock
+    upignore: *agentbox_ignore
+    instignore: *agentbox_ignore
   f_solaar_rules:
     src: config/solaar/rules.yaml
     dst: ~/.config/solaar/rules.yaml
@@ -198,10 +210,12 @@ profiles:
     description: shell, git, helix, yazi, zellij, lazygit, hunk, tmux, pandoc
     dotfiles:
     - f_zprofile
-    - d_zfunc
+    - f_zfunc_git_wt
+    - f_zfunc_git_wtr
     - f_gitconfig
     - f_justfile
-    - d_git
+    - f_git_attributes
+    - f_git_config
     - d_helix
     - d_yazi
     - d_zellij
@@ -245,7 +259,7 @@ profiles:
   _niri:
     description: niri compositor
     dotfiles:
-    - d_niri
+    - f_niri_config.kdl
   _nok:
     description: Plasma + niri desktop (waybar shell, KDE glue); to be archived
     include:
@@ -270,7 +284,8 @@ profiles:
   _services:
     description: litellm container, radicle node, sysctl TTL
     dotfiles:
-    - d_containers_systemd
+    - f_litellm.container
+    - f_litellm.network
     - f_litellm_config.yaml
     - f_litellm.env
     - f_radicle-node.service
