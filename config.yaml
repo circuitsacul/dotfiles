@@ -262,8 +262,6 @@ profiles:
     - f_niri_config.kdl
   _nok:
     description: Plasma + niri desktop (waybar shell, KDE glue); to be archived
-    include:
-    - _niri
     dotfiles:
     - d_nok_plasma-workspace
     - f_nok_kxkbrc
@@ -312,6 +310,7 @@ profiles:
     - _gui-apps
     - _drawio
     - _linux-session
+    - _niri
     - _nok
     - _services
     - _agentbox-host
