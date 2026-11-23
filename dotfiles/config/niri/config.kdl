@@ -365,6 +365,14 @@ window-rule {
     open-floating true
 }
 
+// Zellij 0.46 requests KDE blur, so enable niri's blur directly.
+window-rule {
+    match app-id=r#"^dev\.zellij\.Zellij$"#
+    background-effect {
+        blur true
+    }
+}
+
 // The Zellij panel opens as "Zellij"; regular windows open as "zellij: <session>".
 window-rule {
     match app-id=r#"^dev\.zellij\.Zellij$"# title="^Zellij$"
@@ -408,6 +416,9 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="Toggle Zellij sessions" { spawn "~/.local/share/cargo/bin/zellij" "terminal" "--sessions"; }
+    Mod+Shift+T hotkey-overlay-title="Pick a folder for Zellij" {
+        spawn-sh "exec /usr/bin/foot \"$HOME/bin/zt-pick\""
+    }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.

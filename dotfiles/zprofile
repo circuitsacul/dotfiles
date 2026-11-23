@@ -6,11 +6,16 @@ export XDG_CONFIG_HOME XDG_CACHE_HOME XDG_DATA_HOME
 if [ -r /etc/profile ]; then
   . /etc/profile
 fi
-{%@@ if profile == "agentbox-pistuff" @@%}
 
-# Antigravity CLI and other sandbox-local tools.
-export PATH="$HOME/.local/bin:$PATH"
-{%@@ endif @@%}
+typeset -U path
+path=(
+  ~/bin
+  ~/.local/bin
+  ~/.local/share/cargo/bin
+  /usr/local/go/bin
+  $path
+)
+export PATH
 
 # Let a bare `dotdrop` find this repo and this machine's profile.
 export DOTDROP_CONFIG={{@@ _dotdrop_cfgpath | shquote @@}}

@@ -94,6 +94,9 @@ dotfiles:
   d_ghostty:
     src: config/ghostty
     dst: ~/.config/ghostty
+  f_foot.ini:
+    src: config/foot/foot.ini
+    dst: ~/.config/foot/foot.ini
   f_zed_keymap.json:
     src: config/zed/keymap.json
     dst: ~/.config/zed/keymap.json
@@ -243,6 +246,7 @@ profiles:
   _gui-apps:
     description: ghostty, zed, gram
     dotfiles:
+    - f_foot.ini
     - d_ghostty
     - f_zed_keymap.json
     - f_zed_settings.json
