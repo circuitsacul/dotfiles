@@ -365,6 +365,11 @@ window-rule {
     open-floating true
 }
 
+window-rule {
+    match app-id=r#"^dev\.zellij\.Zellij$"# title="^(zellij: )?scratch-floating-"
+    open-floating true
+}
+
 // Zellij 0.46 requests KDE blur, so enable niri's blur directly.
 window-rule {
     match app-id=r#"^dev\.zellij\.Zellij$"#
@@ -415,9 +420,11 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
+    Mod+Return hotkey-overlay-title="Open standalone Zellij terminal (floating)" { spawn "~/bin/zt-scratch" "floating"; }
+    Mod+Shift+Return hotkey-overlay-title="Open standalone Zellij terminal (tiled)" { spawn "~/bin/zt-scratch" "tiled"; }
     Mod+T hotkey-overlay-title="Toggle Zellij sessions" { spawn "~/.local/share/cargo/bin/zellij" "terminal" "--sessions"; }
     Mod+Shift+T hotkey-overlay-title="Pick a folder for Zellij" {
-        spawn-sh "exec /usr/bin/foot \"$HOME/bin/zt-pick\""
+        spawn-sh "exec \"$HOME/.local/share/cargo/bin/zellij\" terminal -e \"$HOME/bin/zt-pick\" -k"
     }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
@@ -612,14 +619,8 @@ binds {
     Mod+Ctrl+Shift+R { switch-preset-window-height; }
     Mod+Ctrl+R { reset-window-height; }
 
-    Mod+F { maximize-column; }
-    Mod+Shift+F { fullscreen-window; }
-
-    // While maximize-column leaves gaps and borders around the window,
-    // maximize-window-to-edges doesn't: the window expands to the edges of the screen.
-    // This bind corresponds to normal window maximizing,
-    // e.g. by double-clicking on the titlebar.
-    Mod+M { maximize-window-to-edges; }
+    Mod+F { fullscreen-window; }
+    Mod+M { maximize-column; }
 
     // Expand the focused column to space not taken up by other fully visible columns.
     // Makes the column "fill the rest of the space".

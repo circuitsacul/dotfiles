@@ -88,6 +88,9 @@ dotfiles:
   f_zt-pick:
     src: bin/zt-pick
     dst: ~/bin/zt-pick
+  f_zt-scratch:
+    src: bin/zt-scratch
+    dst: ~/bin/zt-scratch
   f_zshrc:
     src: zshrc
     dst: ~/.zshrc
@@ -239,6 +242,7 @@ profiles:
     - f_z-session-name
     - f_zt
     - f_zt-pick
+    - f_zt-scratch
   _zshrc:
     description: ~/.zshrc (zsh4humans)
     dotfiles:
