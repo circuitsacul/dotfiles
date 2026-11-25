@@ -3,8 +3,25 @@ background_opacity = 0.5
 capsule = true
 capsule_opacity = 0.25
 capsule_radius = 8
+center = [ "weather", "clock", "privacy" ]
 concave_edge_corners = false
+end = [
+    "audio_visualizer",
+    "tray",
+    "network",
+    "bluetooth",
+    "battery",
+    "volume",
+    "input_volume",
+    "notifications",
+    "clipboard",
+    "control-center",
+    "caffeine",
+    "session"
+]
+margin_edge = 6
 padding = 4
+start = [ "wallpaper", "taskbar" ]
 
 [brightness]
 enable_ddcutil = true
@@ -36,6 +53,9 @@ transition_duration = 1200
 [nightlight]
 enabled = true
 
+[osd.kinds]
+caffeine = false
+
 [shell]
 clipboard_enabled = true
 niri_overview_close_on_launch_enabled = true
@@ -46,7 +66,7 @@ polkit_agent = true
     enabled = false
 
     [shell.keyboard_layout.custom_labels]
-    "English (Colemak-DH)" = "colemak-dh"
+    "English (Colemak-DH)" = "cmkdh"
     "English (US)" = "qwerty"
 
     [shell.launcher]
@@ -80,7 +100,7 @@ source = "community"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "gtk3", "gtk4", "niri", "qt" ]
+    builtin_ids = [ "foot", "gtk3", "gtk4", "niri", "qt" ]
     enable_community_templates = true
 
 [wallpaper]
@@ -90,12 +110,50 @@ transition_duration = 3000
     enabled = true
     recursive = true
 
+[widget.audio_visualizer]
+capsule_opacity = 0.0
+mirrored = false
+show_when_idle = true
+
+    [widget.audio_visualizer.actions]
+    left = "panel-toggle control-center media"
+    right = "media toggle"
+
+[widget.bluetooth]
+show_label = true
+
 [widget.clock]
+capsule_opacity = 0.0
 format = "{:%H:%M %a, %b %-d}"
+
+[widget.input_volume]
+hide_when_inactive = true
 
 [widget.media]
 hide_when_no_media = true
 
+[widget.privacy]
+capsule_opacity = 0.0
+inactive_color = "on_secondary_container"
+interactive = false
+
+[widget.taskbar]
+capsule_border_width = 2.0
+capsule_opacity = 0.0
+capsule_padding = 9
+group_by_workspace = true
+workspace_group_content = "dots"
+workspace_label_placement = "inside"
+
 [widget.tray]
+detached_panel = true
+drawer = true
+drawer_background_opacity = 0.55
 drawer_columns = 5
-icon_type = "desktop"
+glyph_position = "after"
+hide_passive = false
+icon_type = "symbolic"
+pinned = [ "zellij", "mullvad-gui" ]
+
+[widget.weather]
+capsule_opacity = 0.0
