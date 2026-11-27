@@ -41,6 +41,7 @@ enabled = true
 timeout = 1800
 
 [keybinds]
+delete = [ "del", "BackSpace" ]
 down = [ "Down", "Alt+e" ]
 left = [ "Left", "Alt+n" ]
 right = [ "Right", "Alt+o" ]
