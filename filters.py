@@ -73,3 +73,11 @@ def shquote(value: str) -> str:
     """Single-quote value for a POSIX shell."""
 
     return "'" + str(value).replace("'", "'\\''") + "'"
+
+
+def luaquote(value: str) -> str:
+    """Double-quote a Lua string, preserving Unicode and escaping control characters."""
+
+    escapes = {code: f"\\{code:03d}" for code in (*range(32), 127)}
+    escapes.update({ord('"'): r'\"', ord('\\'): r'\\'})
+    return '"' + str(value).translate(escapes) + '"'

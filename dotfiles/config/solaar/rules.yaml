@@ -10,7 +10,7 @@
   - Rule:
     - Not:
         KeyIsDown: Mouse Gesture Button
-    - MouseScroll: [0, 1]
+    - MouseScroll: [0, -1]
 - Rule:
   - Test: [hires_wheel_up, 1]
   - Rule:
@@ -21,7 +21,7 @@
   - Rule:
     - Not:
         KeyIsDown: Mouse Gesture Button
-    - MouseScroll: [0, -1]
+    - MouseScroll: [0, 1]
 ...
 ---
 - Rule:
@@ -33,36 +33,14 @@
 ---
 - Rule:
   - MouseGesture: Mouse Left
-  - Execute:
-    - /usr/bin/busctl
-    - --user
-    - call
-    - org.kde.kglobalaccel
-    - /component/kwin
-    - org.kde.kglobalaccel.Component
-    - invokeShortcut
-    - s
-    - Switch One Desktop to the Right
+  - Execute: [niri, msg, action, focus-column-left]
 - Rule:
   - MouseGesture: Mouse Right
-  - Execute:
-    - /usr/bin/busctl
-    - --user
-    - call
-    - org.kde.kglobalaccel
-    - /component/kwin
-    - org.kde.kglobalaccel.Component
-    - invokeShortcut
-    - s
-    - Switch One Desktop to the Left
+  - Execute: [niri, msg, action, focus-column-right]
 - Rule:
   - MouseGesture: Mouse Down
-  - KeyPress:
-    - [Control_L, Alt_L, g]
-    - click
+  - Execute: [niri, msg, action, focus-workspace-down]
 - Rule:
   - MouseGesture: Mouse Up
-  - KeyPress:
-    - [Control_L, Alt_L, w]
-    - click
+  - Execute: [niri, msg, action, focus-workspace-up]
 ...

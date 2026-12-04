@@ -1,7 +1,8 @@
 [bar.default]
 background_opacity = 0.5
 capsule = true
-capsule_opacity = 0.25
+capsule_opacity = 0.0
+capsule_padding = 5.0
 capsule_radius = 8
 center = [ "weather", "clock", "privacy" ]
 concave_edge_corners = false
@@ -22,6 +23,7 @@ end = [
 margin_edge = 6
 padding = 4
 start = [ "wallpaper", "taskbar" ]
+widget_spacing = 2
 
 [brightness]
 enable_ddcutil = true
@@ -58,6 +60,7 @@ enabled = true
 caffeine = false
 
 [shell]
+clipboard_auto_paste = "off"
 clipboard_enabled = true
 niri_overview_close_on_launch_enabled = true
 niri_overview_type_to_launch_enabled = true
@@ -119,9 +122,11 @@ show_when_idle = true
     [widget.audio_visualizer.actions]
     left = "panel-toggle control-center media"
     right = "media toggle"
+    scroll_up = "exec playerctl position 5+"
+    scroll_down = "exec playerctl position 5-"
 
 [widget.bluetooth]
-show_label = true
+show_label = false
 
 [widget.clock]
 capsule_opacity = 0.0
@@ -132,6 +137,10 @@ hide_when_inactive = true
 
 [widget.media]
 hide_when_no_media = true
+
+[widget.network]
+show_label = false
+vpn_status = "both"
 
 [widget.privacy]
 capsule_opacity = 0.0
@@ -154,6 +163,7 @@ drawer_columns = 5
 glyph_position = "after"
 hide_passive = false
 icon_type = "symbolic"
+match_adjacent_spacing = true
 pinned = [ "zellij", "mullvad-gui" ]
 
 [widget.weather]

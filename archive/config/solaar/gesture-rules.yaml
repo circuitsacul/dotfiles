@@ -1,0 +1,37 @@
+%YAML 1.3
+---
+- Rule:
+  - MouseGesture: Mouse Left
+  - Execute:
+    - /usr/bin/busctl
+    - --user
+    - call
+    - org.kde.kglobalaccel
+    - /component/kwin
+    - org.kde.kglobalaccel.Component
+    - invokeShortcut
+    - s
+    - Switch One Desktop to the Right
+- Rule:
+  - MouseGesture: Mouse Right
+  - Execute:
+    - /usr/bin/busctl
+    - --user
+    - call
+    - org.kde.kglobalaccel
+    - /component/kwin
+    - org.kde.kglobalaccel.Component
+    - invokeShortcut
+    - s
+    - Switch One Desktop to the Left
+- Rule:
+  - MouseGesture: Mouse Down
+  - KeyPress:
+    - [Control_L, Alt_L, g]
+    - click
+- Rule:
+  - MouseGesture: Mouse Up
+  - KeyPress:
+    - [Control_L, Alt_L, w]
+    - click
+...
