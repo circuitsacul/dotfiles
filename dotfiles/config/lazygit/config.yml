@@ -1,7 +1,7 @@
-git:
-  diffRenderers:
-    - command: 'difft'
-      type: extDiff
+# git:
+#   diffRenderers:
+#     - command: 'difft --display inline'
+#       type: extDiff
 os:
   open: '~/bin/yhx-switch edit {{filename}}'
   edit: '~/bin/yhx-switch edit {{filename}}'

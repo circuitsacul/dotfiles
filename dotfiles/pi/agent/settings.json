@@ -2,7 +2,7 @@
   "defaultTools": [
     "+codemode"
   ],
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.10.0",
   "theme": "catppuccin-mocha-peach",
   "packages": [
     "/home/agent/mypi"
@@ -32,17 +32,22 @@
       "maxRetryDelayMs": 60000
     }
   },
-  "showCacheMissNotices": true,
   "tuiMode": "fullscreen",
   "fullscreenExitOutput": "resume-hint",
   "fullscreenScrollbar": "always",
   "enabledModels": [
-    "openai-codex/gpt-6.2-astra",
+    "openai-codex/gpt-6.3-astra",
     "claude-code/claude-fable-5-2",
     "claude-code/claude-opus-5-5",
     "claude-code/claude-sonnet-5-5",
     "openai-codex/gpt-6.2-sol",
     "openai-codex/gpt-6.1-terra"
   ],
-  "deviceId": "9e920bce-da94-4bc9-bb37-dc8992a6e90d"
+  "deviceId": "9e920bce-da94-4bc9-bb37-dc8992a6e90d",
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  }
 }

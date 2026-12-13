@@ -179,9 +179,6 @@ dotfiles:
   f_solaar_rules:
     src: config/solaar/rules.yaml
     dst: ~/.config/solaar/rules.yaml
-  f_pi_APPEND_SYSTEM.md:
-    src: pi/agent/APPEND_SYSTEM.md
-    dst: ~/.pi/agent/APPEND_SYSTEM.md
   f_pi_models.json:
     src: pi/agent/models.json
     dst: ~/.pi/agent/models.json
@@ -305,7 +302,6 @@ profiles:
   _pi:
     description: pi agent config for agentbox
     dotfiles:
-    - f_pi_APPEND_SYSTEM.md
     - f_pi_models.json
     - f_pi_mypi-agents_settings.json
     - f_pi_mypi-bindings_settings.json

@@ -1,0 +1,6 @@
+{# Pi's stock <cwd> (core/system-prompt.ts): the working directory, with forward slashes.
+   Pi keeps the section where it builds it, after <model>, so no `order`. A section body is
+   trimmed, so a directory that starts or ends with whitespace is left to Pi's own section. #}
+{% if cwd == (cwd | trim) %}
+{{ cwd | replace("\\", "/") }}
+{% endif %}

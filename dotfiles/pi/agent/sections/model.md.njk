@@ -1,0 +1,5 @@
+{# Pi's stock <model> (core/system-prompt.ts renderModel): the model the request goes to.
+   Pi keeps the section where it builds it, between <skills> and <cwd>, so no `order`. #}
+{% if model %}
+You are powered by the model {{ model.name }} ({% if model.name == model.id %}provider: {{ model.provider }}{% else %}id: {{ model.id }}, provider: {{ model.provider }}{% endif %}).
+{% endif %}
