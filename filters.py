@@ -75,6 +75,12 @@ def shquote(value: str) -> str:
     return "'" + str(value).replace("'", "'\\''") + "'"
 
 
+def scmquote(value: str) -> str:
+    """Quote a Steel string without converting Unicode paths into JSON escapes."""
+
+    return '"' + value.replace('\\', '\\\\').replace('"', '\\"') + '"'
+
+
 def luaquote(value: str) -> str:
     """Double-quote a Lua string, preserving Unicode and escaping control characters."""
 

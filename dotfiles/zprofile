@@ -20,3 +20,12 @@ export PATH
 # Let a bare `dotdrop` find this repo and this machine's profile.
 export DOTDROP_CONFIG={{@@ _dotdrop_cfgpath | shquote @@}}
 export DOTDROP_PROFILE={{@@ profile | shquote @@}}
+{%@@ if helix_checkout @@%}
+
+export HELIX_RUNTIME={{@@ (helix_checkout.rstrip('/') ~ '/runtime') | shquote @@}}
+{%@@ endif @@%}
+{%@@ if helix_checkout or helix_steel_teamtype @@%}
+export STEEL_JIT=false
+# Always load Steel from our config, even in projects with their own .helix directory.
+export HELIX_STEEL_CONFIG="$HOME/.config/helix"
+{%@@ endif @@%}

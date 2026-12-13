@@ -34,11 +34,26 @@ Personal dotfiles managed with [dotdrop](https://dotdrop.readthedocs.io).
        email: you@example.com
        gpgsign: true
        defaultBranch: master
-     # optional
+     # === optional ===
+     # everything past this point is optional
+
      hunk_radicle: /home/you/dev/hunk-radicle
      notebook:
        moxide: /home/you/notebook/moxide
        root: /home/you/notebook/moxide
+
+     # === helix/steel ===
+
+     # Points to helix source tree; iff set, dotdrop will set the env to point to its runtime/ dir.
+     # You still need to install helix. If using steel, that's `cargo xtask steel`.
+     helix_checkout: /home/you/src/local/helix/helix
+
+     # Points to the local teamtype-helix extension checkout; iff set, dotdrop will configure
+     # helix/cog.scm to include it. You still need to install & run `forge install ~/.config/helix`
+     helix_steel_teamtype: /home/you/src/local/helix/teamtype-helix
+
+     # With either set, `HELIX_STEEL_CONFIG=~/.config/helix` and `STEEL_JIT=false` are added to
+     # ~/.zprofile
    ```
 
 3. First install needs to specify config and profile:

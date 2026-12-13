@@ -10,6 +10,8 @@ config:
   workdir: ~/.local/state/dotdrop
 variables:
   has_drawio: false
+  helix_checkout: ''
+  helix_steel_teamtype: ''
   hunk_radicle: ''
 actions:
   pre:
@@ -73,6 +75,9 @@ dotfiles:
   f_yhx:
     src: bin/yhx
     dst: ~/bin/yhx
+  f_yhx-join:
+    src: bin/yhx-join
+    dst: ~/bin/yhx-join
   f_yhx-switch:
     src: bin/yhx-switch
     dst: ~/bin/yhx-switch
@@ -234,6 +239,7 @@ profiles:
     - f_manual-backup
     - f_note
     - f_yhx
+    - f_yhx-join
     - f_yhx-switch
     - f_z
     - f_z-session-name
