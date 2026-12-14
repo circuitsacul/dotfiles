@@ -2,6 +2,8 @@
 #   diffRenderers:
 #     - command: 'difft --display inline'
 #       type: extDiff
+gui:
+  scrollHeight: 1
 os:
   open: '~/bin/yhx-switch edit {{filename}}'
   edit: '~/bin/yhx-switch edit {{filename}}'

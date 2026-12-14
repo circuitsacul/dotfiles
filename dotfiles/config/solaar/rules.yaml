@@ -1,27 +1,14 @@
 %YAML 1.3
 ---
+# Signal the hold to scroll_speed.lua, not the separate MouseGesture on release.
+- Feature: REPROG CONTROLS V4
+- Report: 0
 - Rule:
-  - Test: [hires_wheel_down, 1]
-  - Rule:
-    - KeyIsDown: Mouse Gesture Button
-    - KeyPress:
-      - XF86_AudioLowerVolume
-      - click
-  - Rule:
-    - Not:
-        KeyIsDown: Mouse Gesture Button
-    - MouseScroll: [0, -1]
+  - Key: [Mouse Gesture Button, pressed]
+  - MouseClick: [button9, depress]
 - Rule:
-  - Test: [hires_wheel_up, 1]
-  - Rule:
-    - KeyIsDown: Mouse Gesture Button
-    - KeyPress:
-      - XF86_AudioRaiseVolume
-      - click
-  - Rule:
-    - Not:
-        KeyIsDown: Mouse Gesture Button
-    - MouseScroll: [0, 1]
+  - Key: [Mouse Gesture Button, released]
+  - MouseClick: [button9, release]
 ...
 ---
 - Rule:

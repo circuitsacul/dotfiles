@@ -184,6 +184,9 @@ dotfiles:
   f_solaar_rules:
     src: config/solaar/rules.yaml
     dst: ~/.config/solaar/rules.yaml
+  f_libinput_scroll_speed:
+    src: config/libinput/plugins/scroll_speed.lua
+    dst: ~/.config/libinput/plugins/scroll_speed.lua
   f_pi_models.json:
     src: pi/agent/models.json
     dst: ~/.pi/agent/models.json
@@ -302,9 +305,10 @@ profiles:
     dotfiles:
     - d_agentbox
   _logitech:
-    description: solaar rules
+    description: Solaar rules and libinput wheel acceleration
     dotfiles:
     - f_solaar_rules
+    - f_libinput_scroll_speed
   _pi:
     description: pi agent config for agentbox
     dotfiles:

@@ -1,2 +1,7 @@
-1. set thumbwheel reversal to on
-2. set wheel diversion to on
+- we assume mx master 4 connected via bolt receiver (not bluetooth)
+- scroll wheel diversion off
+- scroll wheel resolution on
+- thumbwheel reversal on
+- set haptic to diverted, mouse gesture button to "mouse gestures"
+- firefox about:config mousewheel.default.delta_multiplier_y = 33
+- firefox about:config general.smoothScroll.mouseWheel.durationMaxMS = 50

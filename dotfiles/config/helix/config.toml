@@ -1,7 +1,7 @@
 theme = "catppuccin_mocha"
 
 [editor]
-scroll-lines = 3
+scroll-lines = 1
 
 line-number = "relative"
 bufferline = "always"

@@ -16,8 +16,8 @@ Personal dotfiles managed with [dotdrop](https://dotdrop.readthedocs.io).
 - `dotfiles/_nok`: Plasma coexistence for niri.
 - `_noctalia`: independent shell feature for `home`; see `dotfiles/config/noctalia/` and
   `dotfiles/config/niri/noctalia-shell.kdl`. `Mod+Space` opens the Noctalia launcher.
-- `_logitech`: Solaar rules for `home`; see [MX Master 4 setup](manual/solaar-mx-master-4.md)
-  for the device settings to apply manually.
+- `_logitech`: Solaar rules and libinput wheel acceleration for `home`; see
+  [mouse setup](manual/mouse.md).
 - `filters.py`: template helpers for configs derived from other configs (needs Python 3.11+).
 - `dotfiles/_scripts`, `dotfiles/_nok/scripts`: Idempotent scripts, run by `dotdrop install` when
   new or changed (when opted-in to by profile).

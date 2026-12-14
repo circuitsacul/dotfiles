@@ -221,6 +221,12 @@ keybinds preset="default" {
     }
 }
 
+mousebinds {
+    shared {
+        bind "ScrollUp" "ScrollDown" { Scroll 1; }
+    }
+}
+
 // Plugin aliases - can be used to change the implementation of Zellij
 // changing these requires a restart to take effect
 plugins {
