@@ -4,12 +4,12 @@ if libinput:register({1}) ~= 1 then return end
 -- encoder step instead of per notch. Divide by the number of steps per notch.
 local RESOLUTION = 15
 local SLOW_GAIN = 1.0
-local MAX_GAIN = 5.0
+local MAX_GAIN = 10.0
 local DECAY_MS = 80
 local RESET_MS = 200
 local DETENT_IDLE_MS = 500 -- allow a very slow notch to span several reports
-local RAMP_START = 0.6 -- recent travel in notches; an isolated notch still rounds to one tick
-local RAMP_END = 2.4   -- lower this to reach MAX_GAIN sooner
+local RAMP_START = 0.5 -- recent travel in notches; an isolated notch still rounds to one tick
+local RAMP_END = 4.0   -- lower this to reach MAX_GAIN sooner
 
 local V120 = 120
 
