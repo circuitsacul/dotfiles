@@ -35,6 +35,7 @@
   "tuiMode": "fullscreen",
   "fullscreenExitOutput": "resume-hint",
   "fullscreenScrollbar": "always",
+  "fullscreenWheelScrollLines": 1,
   "enabledModels": [
     "openai-codex/gpt-6.3-astra",
     "claude-code/claude-fable-5-2",
@@ -49,5 +50,8 @@
     "cacheWarming": true,
     "compactionCosts": true,
     "reasoningDrops": true
+  },
+  "markdown": {
+    "mermaid": "streaming"
   }
 }
