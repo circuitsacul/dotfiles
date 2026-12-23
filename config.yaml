@@ -187,6 +187,12 @@ dotfiles:
   f_libinput_scroll_speed:
     src: config/libinput/plugins/scroll_speed.lua
     dst: ~/.config/libinput/plugins/scroll_speed.lua
+  f_bashrc.d_dotdrop.sh:
+    src: bashrc.d/dotdrop.sh
+    dst: ~/.bashrc.d/dotdrop.sh
+  f_pi_memory.json:
+    src: pi/agent/memory.json
+    dst: ~/.pi/agent/memory.json
   f_pi_models.json:
     src: pi/agent/models.json
     dst: ~/.pi/agent/models.json
@@ -312,6 +318,7 @@ profiles:
   _pi:
     description: pi agent config for agentbox
     dotfiles:
+    - f_pi_memory.json
     - f_pi_models.json
     - f_pi_mypi-agents_settings.json
     - f_pi_mypi-bindings_settings.json
@@ -349,3 +356,5 @@ profiles:
     include:
     - _cli
     - _pi
+    dotfiles:
+    - f_bashrc.d_dotdrop.sh
