@@ -12,7 +12,6 @@ path=(
   ~/bin
   ~/.local/bin
   ~/.local/share/cargo/bin
-  /usr/local/go/bin
   $path
 )
 export PATH

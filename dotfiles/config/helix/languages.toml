@@ -22,6 +22,12 @@ diagnosticMode = "workspace"
 name = "markdown"
 language-servers = ["markdown-oxide"{%@@ if has_drawio @@%}, "drawio-ls"{%@@ endif @@%}]
 roots = [".moxide.toml"]
+formatter = { command = "prettier", args = [
+  "--parser", "markdown",
+  "--prose-wrap", "always",
+  "--print-width", "100",
+] }
+auto-format = true
 
 [[language]]
 name = "rust"
