@@ -4,6 +4,7 @@
 #       type: extDiff
 gui:
   scrollHeight: 1
+  shortTimeFormat: '15:04'
 os:
   open: '~/bin/yhx-switch edit {{filename}}'
   edit: '~/bin/yhx-switch edit {{filename}}'
