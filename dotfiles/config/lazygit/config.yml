@@ -14,10 +14,10 @@ keybinding:
     openConfigFile: ''
     editConfigFile: ''
   universal:
-    prevBlock-alt: 'n'
-    nextBlock-alt: 'o'
-    nextItem-alt: 'e'
-    prevItem-alt: 'i'
+    prevBlock: [<left>, 'n', <backtab>]
+    nextBlock: [<right>, 'o', <tab>]
+    nextItem: [<down>, 'e']
+    prevItem: [<up>, 'i']
     edit: 'h'
     openFile: 'H'
     new: 'c'
