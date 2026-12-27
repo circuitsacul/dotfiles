@@ -1,0 +1,170 @@
+[bar.default]
+background_opacity = 0.5
+capsule = true
+capsule_opacity = 0.0
+capsule_padding = 5.0
+capsule_radius = 8
+center = [ "weather", "clock", "privacy" ]
+concave_edge_corners = false
+end = [
+    "audio_visualizer",
+    "tray",
+    "network",
+    "bluetooth",
+    "battery",
+    "volume",
+    "input_volume",
+    "notifications",
+    "clipboard",
+    "control-center",
+    "caffeine",
+    "session"
+]
+margin_edge = 6
+padding = 4
+start = [ "wallpaper", "taskbar" ]
+widget_spacing = 2
+
+[brightness]
+enable_ddcutil = true
+
+[control_center]
+sidebar = "full"
+sidebar_section = "full"
+
+[idle.behavior.lock]
+action = "lock"
+enabled = true
+timeout = 600
+
+[idle.behavior.suspend]
+action = "lock_and_suspend"
+enabled = true
+timeout = 1800
+
+[keybinds]
+delete = [ "del", "BackSpace" ]
+down = [ "Down", "Alt+e" ]
+left = [ "Left", "Alt+n" ]
+right = [ "Right", "Alt+o" ]
+up = [ "Up", "Alt+i" ]
+
+[lockscreen]
+transition = []
+transition_duration = 1200
+
+[nightlight]
+enabled = true
+
+[osd.kinds]
+caffeine = false
+
+[shell]
+clipboard_auto_paste = "off"
+clipboard_enabled = true
+niri_overview_close_on_launch_enabled = true
+niri_overview_type_to_launch_enabled = true
+polkit_agent = true
+
+    [shell.animation]
+    enabled = false
+
+    [shell.keyboard_layout.custom_labels]
+    "English (Colemak-DH)" = "cmkdh"
+    "English (US)" = "qwerty"
+
+    [shell.launcher]
+    compact = true
+
+    [shell.panel]
+    clipboard_position = "auto"
+    control_center_placement = "floating"
+    launcher_position = "auto"
+    open_near_click_clipboard = true
+    open_near_click_control_center = true
+    open_near_click_launcher = true
+    open_near_click_session = true
+    open_near_click_wallpaper = true
+    session_placement = "floating"
+    transparency_mode = "glass"
+    wallpaper_placement = "floating"
+
+    [shell.screenshot]
+    annotate = true
+    confirm_region = true
+    copy_on_close = true
+    directory = "~/Pictures/Screenshots"
+    skip_annotate_on_copy_save = true
+
+[theme]
+builtin = "Catppuccin"
+community_palette = "Catppuccin Mocha Maroon"
+mode = "dark"
+source = "community"
+wallpaper_scheme = "m3-content"
+
+    [theme.templates]
+    builtin_ids = [ "foot", "gtk3", "gtk4", "niri", "qt" ]
+    enable_community_templates = true
+
+[wallpaper]
+transition_duration = 3000
+
+    [wallpaper.automation]
+    enabled = true
+    recursive = true
+
+[widget.audio_visualizer]
+capsule_opacity = 0.0
+mirrored = false
+show_when_idle = true
+
+    [widget.audio_visualizer.actions]
+    left = "panel-toggle control-center media"
+    right = "media toggle"
+    scroll_up = "exec playerctl position 5+"
+    scroll_down = "exec playerctl position 5-"
+
+[widget.bluetooth]
+show_label = false
+
+[widget.clock]
+capsule_opacity = 0.0
+format = "{:%H:%M %a, %b %-d}"
+
+[widget.input_volume]
+hide_when_inactive = true
+
+[widget.media]
+hide_when_no_media = true
+
+[widget.network]
+show_label = false
+vpn_status = "both"
+
+[widget.privacy]
+capsule_opacity = 0.0
+inactive_color = "on_secondary_container"
+interactive = false
+
+[widget.taskbar]
+capsule_border_width = 2.0
+capsule_opacity = 0.0
+capsule_padding = 9
+group_by_workspace = true
+workspace_group_content = "dots"
+workspace_label_placement = "inside"
+
+[widget.tray]
+detached_panel = true
+drawer = true
+drawer_background_opacity = 0.55
+drawer_columns = 5
+glyph_position = "after"
+hide_passive = false
+icon_type = "symbolic"
+match_adjacent_spacing = true
+pinned = [ "zellij", "mullvad-gui" ]
+
+[widget.weather]
+capsule_opacity = 0.0

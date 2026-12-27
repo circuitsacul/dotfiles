@@ -1,0 +1,33 @@
+{# Pi's stock <skills> (core/skills.ts formatSkillsForPrompt, placed by core/system-prompt.ts):
+   the skills the model may load, when a tool that can read their files is reachable. A reader
+   that a loadout hides is still reachable through another tool, so the hint then names none.
+   Pi keeps the section where it builds it, before <model>, so no `order`. #}
+{% macro xml(text) %}{{ text | replace("&", "&amp;") | replace("<", "&lt;") | replace(">", "&gt;") | replace('"', "&quot;") | replace("'", "&apos;") }}{% endmacro %}
+{% set reader = "" %}
+{% for tool in selectedTools %}
+{% if tool.name in ["read", "bash"] %}{% set reader = "indirect" %}{% endif %}
+{% endfor %}
+{% if "bash" in toolNames %}{% set reader = "bash" %}{% endif %}
+{% if "read" in toolNames %}{% set reader = "read" %}{% endif %}
+{% set visible = skills | rejectattr("disableModelInvocation") %}
+{% if reader and visible | length %}
+The following skills provide specialized instructions for specific tasks.
+{% if reader == "read" %}
+Use the read tool to load a skill's file when the task matches its description.
+{% elif reader == "bash" %}
+Use bash to load a skill's file when the task matches its description.
+{% else %}
+Load a skill's file when the task matches its description.
+{% endif %}
+Resolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.
+
+<available_skills>
+{% for skill in visible %}
+  <skill>
+    <name>{{ xml(skill.name) }}</name>
+    <description>{{ xml(skill.description) }}</description>
+    <location>{{ xml(skill.filePath) }}</location>
+  </skill>
+{% endfor %}
+</available_skills>
+{% endif %}

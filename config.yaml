@@ -1,0 +1,360 @@
+config:
+  backup: false
+  banner: false
+  create: true
+  dotpath: dotfiles
+  filter_file:
+  - filters.py
+  import_variables:
+  - ~/.config/dotdrop/local.yaml
+  workdir: ~/.local/state/dotdrop
+variables:
+  has_drawio: false
+  helix_checkout: ''
+  helix_steel_teamtype: ''
+  hunk_radicle: ''
+actions:
+  pre:
+    run-source-sh: sh {{@@ _dotfile_abs_src | shquote @@}}
+trans_update:
+  _gpg_encrypt: gpg --symmetric --output - -- "{0}" > "{1}"
+trans_install:
+  _gpg_decrypt: gpg --decrypt --output - -- "{0}" > "{1}"
+dotfiles:
+  f_zprofile:
+    src: zprofile
+    dst: ~/.zprofile
+  f_zfunc_git_wt:
+    src: zfunc/_git_wt
+    dst: ~/.zfunc/_git_wt
+  f_zfunc_git_wtr:
+    src: zfunc/_git_wtr
+    dst: ~/.zfunc/_git_wtr
+  f_gitconfig:
+    src: gitconfig
+    dst: ~/.gitconfig
+  f_justfile:
+    src: justfile
+    dst: ~/justfile
+  f_git_attributes:
+    src: config/git/attributes
+    dst: ~/.config/git/attributes
+  f_git_config:
+    src: config/git/config
+    dst: ~/.config/git/config
+  d_helix:
+    src: config/helix
+    dst: ~/.config/helix
+  d_yazi:
+    src: config/yazi
+    dst: ~/.config/yazi
+  d_zellij:
+    src: config/zellij
+    dst: ~/.config/zellij
+  d_lazygit:
+    src: config/lazygit
+    dst: ~/.config/lazygit
+  d_hunk:
+    src: config/hunk
+    dst: ~/.config/hunk
+  d_tmux:
+    src: config/tmux
+    dst: ~/.config/tmux
+  d_pandoc:
+    src: local/share/pandoc
+    dst: ~/.local/share/pandoc
+  f_git-wt:
+    src: bin/git-wt
+    dst: ~/bin/git-wt
+  f_manual-backup:
+    src: bin/manual-backup
+    dst: ~/bin/manual-backup
+  f_note:
+    src: bin/note
+    dst: ~/bin/note
+  f_yhx:
+    src: bin/yhx
+    dst: ~/bin/yhx
+  f_yhx-join:
+    src: bin/yhx-join
+    dst: ~/bin/yhx-join
+  f_yhx-switch:
+    src: bin/yhx-switch
+    dst: ~/bin/yhx-switch
+  f_z:
+    src: bin/z
+    dst: ~/bin/z
+  f_z-session-name:
+    src: bin/z-session-name
+    dst: ~/bin/z-session-name
+  f_zt:
+    src: bin/zt
+    dst: ~/bin/zt
+  f_zt-pick:
+    src: bin/zt-pick
+    dst: ~/bin/zt-pick
+  f_zt-scratch:
+    src: bin/zt-scratch
+    dst: ~/bin/zt-scratch
+  f_zshrc:
+    src: zshrc
+    dst: ~/.zshrc
+  d_ghostty:
+    src: config/ghostty
+    dst: ~/.config/ghostty
+  f_foot.ini:
+    src: config/foot/foot.ini
+    dst: ~/.config/foot/foot.ini
+  f_zed_keymap.json:
+    src: config/zed/keymap.json
+    dst: ~/.config/zed/keymap.json
+    chmod: '600'
+  f_zed_settings.json:
+    src: config/zed/settings.json
+    dst: ~/.config/zed/settings.json
+    chmod: '600'
+  d_gram:
+    src: config/gram
+    dst: ~/.config/gram
+  f_gram-tool:
+    src: bin/gram-tool
+    dst: ~/bin/gram-tool
+  f_drawio:
+    src: bin/drawio
+    dst: ~/bin/drawio
+  f_drawio-ls:
+    src: bin/drawio-ls
+    dst: ~/bin/drawio-ls
+  f_10-xdg.conf:
+    src: config/environment.d/10-xdg.conf
+    dst: ~/.config/environment.d/10-xdg.conf
+  d_xkb:
+    src: config/xkb
+    dst: ~/.config/xkb
+  f_niri_config.kdl:
+    src: config/niri/config.kdl
+    dst: ~/.config/niri/config.kdl
+  f_niri_machine_home.kdl:
+    src: _machine/niri_home.kdl
+    dst: ~/.config/niri/machine.kdl
+  f_noctalia_config.toml:
+    src: config/noctalia/config.toml
+    dst: ~/.config/noctalia/config.toml
+  f_niri_noctalia-shell.kdl:
+    src: config/niri/noctalia-shell.kdl
+    dst: ~/.config/niri/noctalia-shell.kdl
+  d_nok_plasma-workspace:
+    src: _nok/config/plasma-workspace
+    dst: ~/.config/plasma-workspace
+  f_nok_kxkbrc:
+    src: _nok/config/kxkbrc
+    dst: ~/.config/kxkbrc
+  f_nok_org.kde.xwaylandvideobridge.desktop:
+    src: _nok/config/autostart/org.kde.xwaylandvideobridge.desktop
+    dst: ~/.config/autostart/org.kde.xwaylandvideobridge.desktop
+  f_nok_niri_nok.kdl:
+    src: _nok/config/niri/nok.kdl
+    dst: ~/.config/niri/nok.kdl
+  f_nok_niri-portals.conf:
+    src: _nok/config/xdg-desktop-portal/niri-portals.conf
+    dst: ~/.config/xdg-desktop-portal/niri-portals.conf
+  f_nok_org.freedesktop.secrets.service:
+    src: _nok/local/share/dbus-1/services/org.freedesktop.secrets.service
+    dst: ~/.local/share/dbus-1/services/org.freedesktop.secrets.service
+  f_nok_20-qt.conf:
+    src: _nok/config/environment.d/20-qt.conf
+    dst: ~/.config/environment.d/20-qt.conf
+  f_nok_kde-gtkconfig.desktop:
+    src: _nok/config/autostart/kde-gtkconfig.desktop
+    dst: ~/.config/autostart/kde-gtkconfig.desktop
+  f_nok_kded_setup:
+    src: _nok/scripts/kded-gtkconfig-autoload.sh
+    dst: ~/.local/libexec/dotfiles/kded-gtkconfig-autoload.sh
+    actions: [run-source-sh]
+  f_radicle-node.service:
+    src: config/systemd/user/radicle-node.service
+    dst: ~/.config/systemd/user/radicle-node.service
+  f_sysctl_ttl_setup:
+    src: _scripts/sysctl-ttl-hoplimit.sh
+    dst: ~/.local/libexec/dotfiles/sysctl-ttl-hoplimit.sh
+    actions: [run-source-sh]
+  d_agentbox:
+    src: config/agentbox
+    dst: ~/.config/agentbox
+  f_solaar_rules:
+    src: config/solaar/rules.yaml
+    dst: ~/.config/solaar/rules.yaml
+  f_libinput_scroll_speed:
+    src: config/libinput/plugins/scroll_speed.lua
+    dst: ~/.config/libinput/plugins/scroll_speed.lua
+  f_bashrc.d_dotdrop.sh:
+    src: bashrc.d/dotdrop.sh
+    dst: ~/.bashrc.d/dotdrop.sh
+  f_pi_memory.json:
+    src: pi/agent/memory.json
+    dst: ~/.pi/agent/memory.json
+  f_pi_models.json:
+    src: pi/agent/models.json
+    dst: ~/.pi/agent/models.json
+  f_pi_mypi-agents_settings.json:
+    src: pi/agent/mypi-agents/settings.json
+    dst: ~/.pi/agent/mypi-agents/settings.json
+  f_pi_mypi-bindings_settings.json:
+    src: pi/agent/mypi-bindings/settings.json
+    dst: ~/.pi/agent/mypi-bindings/settings.json
+  f_pi_mypi-bridge-claude_config.json:
+    src: pi/agent/mypi-bridge-claude/config.json
+    dst: ~/.pi/agent/mypi-bridge-claude/config.json
+  f_pi_mypi-web.json:
+    src: pi/agent/mypi-web.json
+    dst: ~/.pi/agent/mypi-web.json
+  f_pi_openai-tier.json:
+    src: pi/agent/openai-tier.json
+    dst: ~/.pi/agent/openai-tier.json
+  f_pi_openai-verbosity.json:
+    src: pi/agent/openai-verbosity.json
+    dst: ~/.pi/agent/openai-verbosity.json
+  f_pi_pane-title.json:
+    src: pi/agent/pane-title.json
+    dst: ~/.pi/agent/pane-title.json
+  d_pi_sections:
+    src: pi/agent/sections
+    dst: ~/.pi/agent/sections
+  f_pi_settings.json:
+    src: pi/agent/settings.json
+    dst: ~/.pi/agent/settings.json
+  f_pi_catppuccin-mocha-peach.json:
+    src: pi/agent/themes/catppuccin-mocha-peach.json
+    dst: ~/.pi/agent/themes/catppuccin-mocha-peach.json
+profiles:
+  _cli:
+    description: shell, git, helix, yazi, zellij, lazygit, hunk, tmux, pandoc
+    dotfiles:
+    - f_zprofile
+    - f_zfunc_git_wt
+    - f_zfunc_git_wtr
+    - f_gitconfig
+    - f_justfile
+    - f_git_attributes
+    - f_git_config
+    - d_helix
+    - d_yazi
+    - d_zellij
+    - d_lazygit
+    - d_hunk
+    - d_tmux
+    - d_pandoc
+    - f_git-wt
+    - f_manual-backup
+    - f_note
+    - f_yhx
+    - f_yhx-join
+    - f_yhx-switch
+    - f_z
+    - f_z-session-name
+    - f_zt
+    - f_zt-pick
+    - f_zt-scratch
+  _zshrc:
+    description: ~/.zshrc (zsh4humans)
+    dotfiles:
+    - f_zshrc
+  _gui-apps:
+    description: ghostty, zed, gram
+    dotfiles:
+    - f_foot.ini
+    - d_ghostty
+    - f_zed_keymap.json
+    - f_zed_settings.json
+    - d_gram
+    - f_gram-tool
+  _drawio:
+    description: draw.io launcher and language server (helix, yazi)
+    dotfiles:
+    - f_drawio
+    - f_drawio-ls
+    variables:
+      has_drawio: true
+  _linux-session:
+    description: systemd user environment and the custom xkb layout
+    dotfiles:
+    - f_10-xdg.conf
+    - d_xkb
+  _niri:
+    description: niri compositor
+    dotfiles:
+    - f_niri_config.kdl
+  _nok:
+    description: KDE integration for niri
+    dotfiles:
+    - d_nok_plasma-workspace
+    - f_nok_kxkbrc
+    - f_nok_org.kde.xwaylandvideobridge.desktop
+    - f_nok_niri_nok.kdl
+    - f_nok_niri-portals.conf
+    - f_nok_org.freedesktop.secrets.service
+    - f_nok_20-qt.conf
+    - f_nok_kde-gtkconfig.desktop
+    - f_nok_kded_setup
+  _noctalia:
+    description: Noctalia desktop shell for niri
+    dotfiles:
+    - f_noctalia_config.toml
+    - f_niri_noctalia-shell.kdl
+  _services:
+    description: radicle node, sysctl TTL
+    dotfiles:
+    - f_radicle-node.service
+    - f_sysctl_ttl_setup
+  _agentbox-host:
+    description: agentbox config for the machine that runs the boxes
+    dotfiles:
+    - d_agentbox
+  _logitech:
+    description: Solaar rules and libinput wheel acceleration
+    dotfiles:
+    - f_solaar_rules
+    - f_libinput_scroll_speed
+  _pi:
+    description: pi agent config for agentbox
+    dotfiles:
+    - f_pi_memory.json
+    - f_pi_models.json
+    - f_pi_mypi-agents_settings.json
+    - f_pi_mypi-bindings_settings.json
+    - f_pi_mypi-bridge-claude_config.json
+    - f_pi_mypi-web.json
+    - f_pi_openai-tier.json
+    - f_pi_openai-verbosity.json
+    - f_pi_pane-title.json
+    - d_pi_sections
+    - f_pi_settings.json
+    - f_pi_catppuccin-mocha-peach.json
+  home:
+    description: home desktop (Fedora, Plasma + niri)
+    include:
+    - _cli
+    - _zshrc
+    - _gui-apps
+    - _drawio
+    - _linux-session
+    - _niri
+    - _nok
+    - _noctalia
+    - _services
+    - _agentbox-host
+    - _logitech
+    dotfiles:
+    - f_niri_machine_home.kdl
+  work:
+    description: work mac
+    include:
+    - _cli
+    - _gui-apps
+  agentbox-pistuff:
+    description: agentbox sandbox with the pi config
+    include:
+    - _cli
+    - _pi
+    dotfiles:
+    - f_bashrc.d_dotdrop.sh

@@ -1,0 +1,11 @@
+{%@@ set base @@%}
+{%@@ include 'config/helix/config.toml' @@%}
+{%@@ endset @@%}
+{%@@ set config = base | from_toml
+    | set_path('editor.soft-wrap.enable', false)
+    | set_path('editor.lsp.enable', false)
+    | set_path('editor.gutters', {'layout': []})
+    | set_path('editor.bufferline', 'never')
+    | set_path('editor.rulers', []) @@%}
+# Generated from config.toml for Zellij scrollback editing.
+{{@@ config | to_toml @@}}

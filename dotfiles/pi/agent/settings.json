@@ -1,0 +1,60 @@
+{
+  "defaultTools": [
+    "+codemode"
+  ],
+  "codemode": {
+    "inlineBudget": 256
+  },
+  "lastChangelogVersion": "1.11.0",
+  "theme": "catppuccin-mocha-peach",
+  "packages": [
+    "/home/agent/mypi"
+  ],
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-6.2-sol",
+  "defaultThinkingLevel": "medium",
+  "outputPad": 0,
+  "editorPaddingX": 0,
+  "terminal": {
+    "showTerminalProgress": true,
+    "showImages": false
+  },
+  "steeringMode": "all",
+  "followUpMode": "one-at-a-time",
+  "hideThinkingBlock": false,
+  "collapseChangelog": true,
+  "quietStartup": false,
+  "enableInstallTelemetry": false,
+  "transport": "sse",
+  "retry": {
+    "enabled": true,
+    "maxRetries": 3,
+    "baseDelayMs": 1000,
+    "provider": {
+      "maxRetries": 1,
+      "maxRetryDelayMs": 60000
+    }
+  },
+  "tuiMode": "fullscreen",
+  "fullscreenExitOutput": "resume-hint",
+  "fullscreenScrollbar": "always",
+  "fullscreenWheelScrollLines": 1,
+  "enabledModels": [
+    "openai-codex/gpt-6.3-astra",
+    "claude-code/claude-fable-5-2",
+    "claude-code/claude-opus-5-6",
+    "claude-code/claude-sonnet-5-6",
+    "openai-codex/gpt-6.2-sol",
+    "openai-codex/gpt-6.1-terra"
+  ],
+  "deviceId": "9e920bce-da94-4bc9-bb37-dc8992a6e90d",
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  },
+  "markdown": {
+    "mermaid": "streaming"
+  }
+}

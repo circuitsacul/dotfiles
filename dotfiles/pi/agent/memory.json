@@ -1,0 +1,51 @@
+{
+  "initial": "smart",
+  "pipelines": {
+    "smart": {
+      "maxCalls": 3,
+      "maxMemories": 8,
+      "maxInjections": 2,
+      "maxInjectionChars": 10000,
+      "timeoutMs": 3000,
+      "tiers": [
+        {
+          "type": "decision",
+          "model": "openrouter/typesafe/jev-1.16",
+          "input": {
+            "content": "full",
+            "maxTokens": 16000
+          },
+          "output": {
+            "injectAt": 0.85,
+            "unexamined": "append"
+          }
+        },
+        {
+          "type": "bm25",
+          "escalate": true,
+          "output": {
+            "rank": 2
+          }
+        },
+        {
+          "type": "decision",
+          "model": "openrouter/typesafe/jev-1.16",
+          "input": {
+            "content": "header",
+            "maxTokens": 32000
+          }
+        },
+        {
+          "type": "bm25"
+        }
+      ]
+    },
+    "local": {
+      "maxMemories": 10,
+      "tiers": [
+        { "type": "bm25" }
+      ]
+    }
+  },
+  "diagnostics": true
+}

@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+  cat <<EOF
+Usage: yhx-join [--here] CODE
+  Join a Teamtype session with a one-time code and open it in Yazi.
+
+  --here  Sync into the current directory and keep it after disconnecting.
+          Local files can be overwritten. Start from a clean working tree.
+
+  Close the project windows, then press Ctrl-C in the teamtype window to
+  disconnect. Without --here, this also removes the temporary project.
+EOF
+}
+
+# Teamtype 0.9.3 reports the path on stdout before exchanging the join code.
+# Keep the log visible and open the tree only on the first successful connection.
+watch_join() {
+  local line project=$1 pattern="^'(.+)' is the temporary directory"
+  while IFS= read -r line; do
+    printf '%s\n' "$line"
+    if [[ -z $project && $line =~ $pattern ]]; then
+      project=${BASH_REMATCH[1]}
+    elif [[ $line == "Connected to peer:"* ]]; then
+      if [[ -z $project || ! -S $project/.teamtype/socket ]]; then
+        echo "yhx-join: could not determine the project directory from Teamtype's output" >&2
+      elif ! tmux set-option @project_root "$project" || ! yhx-switch tree; then
+        echo "yhx-join: could not open Yazi in $project" >&2
+      fi
+      cat
+      return
+    fi
+  done
+}
+
+if [[ ${1:-} == --daemon && -n ${YHX_JOIN_CODE:-} && -n ${TMUX_PANE:-} ]]; then
+  code=$YHX_JOIN_CODE
+  unset YHX_JOIN_CODE RUST_LOG
+  tmux set-environment -u YHX_JOIN_CODE
+
+  umask 077
+  project=${2:-}
+  if [[ -z $project ]]; then
+    args=(--temporary-directory)
+  else
+    # The background daemon can't answer Teamtype's first-use setup prompt.
+    mkdir -p -- "$project/.teamtype"
+    args=(--directory "$project")
+  fi
+
+  # Forward tmux's hangup as well as Ctrl-C and wait for Teamtype to stop.
+  trap '' HUP
+  teamtype join "${args[@]}" "$code" > >(watch_join "$project") &
+  daemon=$!
+  trap 'kill -TERM "$daemon" 2>/dev/null || true; wait "$daemon" || true; exit' HUP INT TERM
+  if ! wait "$daemon"; then
+    trap - HUP INT TERM
+    read -rp "yhx-join: join failed. Press Enter to close this window." _
+    exit 1
+  fi
+  exit 0
+fi
+
+project=""
+if [[ ${1:-} == --here ]]; then
+  project=$(pwd -P)
+  shift
+fi
+case ${1:-} in
+  -h|--help) usage; exit 0 ;;
+esac
+[[ $# == 1 && -n $1 && $1 != -* && $1 != *'#'* ]] || { usage >&2; exit 2; }
+
+if [[ -n $project ]]; then
+  if [[ -L .teamtype || -L .teamtype/config || -e .teamtype/config && ! -f .teamtype/config ]]; then
+    echo 'yhx-join: refusing to write through a link or non-file in .teamtype' >&2
+    exit 1
+  fi
+  # Teamtype writes the secret before checking socket directory permissions.
+  if [[ -e .teamtype ]]; then
+    perms=$(stat -c %a .teamtype 2>/dev/null || stat -f %Lp .teamtype)
+    if [[ ! -d .teamtype || ! -O .teamtype || $perms != *700 ]]; then
+      echo 'yhx-join: .teamtype must be a private directory you own (mode 700).' >&2
+      exit 1
+    fi
+  fi
+  if [[ -e .teamtype/socket ]]; then
+    echo 'yhx-join: .teamtype/socket exists. Check for a running daemon first.' >&2
+    exit 1
+  fi
+fi
+for cmd in teamtype tmux yhx yhx-switch yazi; do
+  command -v "$cmd" >/dev/null || { echo "yhx-join: missing $cmd" >&2; exit 1; }
+done
+
+# Keep the code out of the window command and clear it before starting Yazi.
+session="teamtype-$$-$RANDOM"
+tmux new-session -d -s "$session" -n teamtype -e "YHX_JOIN_CODE=$1" \
+  "$(realpath "$0")" --daemon "$project"
+exec yhx -s "$session"

@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+    cat <<EOF
+Usage: zt-scratch [LABEL]
+  Open a throwaway shell; deletse the session after close.
+
+  LABEL tags the session name: `scratch-[LABEL-]<uuid>`. Use "floating" to launch as a floating
+  window (niri window rule for `scatch-floating-*`).
+EOF
+}
+
+die() {
+    echo "zt-scratch: $*" >&2
+    exit 1
+}
+
+[[ "${1:-}" != "-h" ]] || { usage; exit 0; }
+[[ $# -le 1 ]] || { usage >&2; exit 2; }
+label="${1:-}"
+[[ "$label" =~ ^[[:alnum:]_-]*$ ]] || die "LABEL may only contain letters, digits, _ and -"
+
+read -r id </proc/sys/kernel/random/uuid
+name="scratch-${label:+$label-}$id"
+
+status=0
+zellij terminal --standalone -c "$name" || status=$?
+zellij delete-session --force "$name" >/dev/null 2>&1 || true
+exit "$status"

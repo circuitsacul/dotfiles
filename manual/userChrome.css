@@ -1,3 +1,26 @@
+/* extra square UI just to spite nova and everyone at mozilla who thought it was a good idea */
+/* who else is excited for ladybird */
+:root {
+  --border-radius-xsmall: 0px !important;
+  --border-radius-small: 0px !important;
+  --border-radius-medium: 0px !important;
+  --border-radius-large: 0px !important;
+  --border-radius-xlarge: 0px !important;
+  --border-radius-circle: 0px !important;
+}
+
+panel,
+menupopup {
+  --panel-border-radius: 0px !important;
+}
+
+*,
+*::before,
+*::after,
+panel::part(content) {
+  border-radius: 0 !important;
+}
+
 /* hide tabs */
 .toolbar-items {
   visibility: collapse;
