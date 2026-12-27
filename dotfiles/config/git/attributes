@@ -1,1 +1,52 @@
 * merge=mergiraf
+
+# Rust
+*.rs            diff=rust
+
+# Python
+*.py            diff=python
+*.pyi           diff=python
+
+# Go
+*.go            diff=golang
+
+# C / C++
+*.c             diff=cpp
+*.h             diff=cpp
+*.cc            diff=cpp
+*.cpp           diff=cpp
+*.cxx           diff=cpp
+*.hpp           diff=cpp
+*.hxx           diff=cpp
+
+# Shell
+*.sh            diff=bash
+*.bash          diff=bash
+*.zsh           diff=bash
+
+# Web
+*.html          diff=html
+*.css           diff=css
+*.php           diff=php
+
+# Documentation
+*.md            diff=markdown
+*.markdown      diff=markdown
+*.tex           diff=tex
+*.bib           diff=bibtex
+
+# Other languages
+*.java          diff=java
+*.kt            diff=kotlin
+*.kts           diff=kotlin
+*.cs            diff=csharp
+*.rb            diff=ruby
+*.swift         diff=swift
+*.ex            diff=elixir
+*.exs           diff=elixir
+*.pl            diff=perl
+
+# Custom drivers
+*.toml          diff=toml
+Cargo.lock      diff=toml
+uv.lock         diff=toml
